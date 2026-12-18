@@ -21,6 +21,15 @@ DE 14 H À 24 H","마이요 팔라스 극장
 상시 상영
 14시부터 24시까지",assets/film/scene_1500.png,나나가 서 있는 극장 앞 포스터. 극장과 기다리는 인물이 한 프레임에서 관계를 맺는다. 보이는 줄만 기록했다.
 6,1727,00:28:47,card,RENCONTRE AVEC YVETTE - UN CAFÉ DE BANLIEUE-RAOUL-MITRAILLADE DEHORS,이베트와의 만남 · 교외 카페 · 라울 · 밖의 기관총 사격,assets/film/card_1727.png,6장 제목 카드. 만남과 돌발 사건을 같은 문장에 놓는다.
+6,2200,00:36:40,text,"Vendredi
+Yvette 17
+Germaine 4
+Monique 17
+38 passes","금요일
+이베트 17
+제르멘 4
+모니크 17
+손님 응대 38회",assets/film/scene_2200.jpg,"6장 끝에 장부가 화면을 채운다. 이베트 등 이름 옆 횟수와 합계가 명확히 읽히며, 카페의 대화가 숫자로 바뀐다. 흐린 메모와 잘린 금액은 전사하지 않았다."
 7,2246,00:37:26,card,LA LETTRE - ENCORE RAOUL - LES CHAMPS ELYSÉES,편지 · 다시 라울 · 샹젤리제,assets/film/card_2246.png,7장 제목 카드. 이어지는 손글씨 장면의 읽기를 예고한다.
 7,2300,00:38:20,text,"Paris, le 30 mars.
 Chère Madame,","파리, 3월 30일.

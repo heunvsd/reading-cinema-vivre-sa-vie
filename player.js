@@ -33,6 +33,13 @@ function render(){
   const roll=beat.querySelector('.credits-roll');
   const distance=innerHeight+roll.offsetHeight;
   roll.style.transform=`translate3d(0,${((1-p)*distance-roll.offsetHeight).toFixed(2)}px,0)`;
+ }else if(kind==='intro'){
+  const end=reduced?1:clamp((.94-p)/.18);
+  beat.querySelector('.intro-kicker').style.opacity=end;
+  beat.querySelector('h1').style.opacity=reduced?1:(.42+.58*clamp(p/.2))*end;
+  beat.querySelector('.intro-ko').style.opacity=reduced?1:clamp((p-.22)/.17)*end;
+  beat.querySelector('.intro-meta').style.opacity=reduced?1:clamp((p-.36)/.14)*end;
+  beat.querySelector('.intro-copy').style.transform=reduced?'none':`translateY(${(-8*p).toFixed(2)}px) scale(${(.94+.11*p).toFixed(3)})`;
  }else if(kind==='text'){
    beat.querySelectorAll('.original .line').forEach((line,i)=>{
     const value=reduced?1:clamp((p-(.12+i*.045))/.13);
@@ -47,7 +54,7 @@ function render(){
    beat.querySelector('.copy').style.transform=reduced?'none':`translateY(${((1-p)*8).toFixed(2)}px)`;
  }else{
   const win=beat.querySelector('.image-window');
-  const img=win.querySelector('img');
+  const images=win.querySelectorAll('img');
   const reveal=beat.dataset.reveal==='true';
   const zoom=kind==='card' ? 1+.07*p : reveal ? .58+.68*p : kind==='photo'&&beat.dataset.transition==='cut' ? .98+.14*p : 1+.2*p;
   const drift=kind==='photo'&&!reveal&&!reduced?(p-.5)*12*(index%2?1:-1):0;
@@ -60,20 +67,31 @@ function render(){
    const opening=clamp(p/.34);
    const gap=(44*(1-opening)).toFixed(2);
    win.style.clipPath=!reduced&&transition==='gate'?`inset(${gap}% 0 ${gap}% 0)`:
-    !reduced&&transition==='split'?`inset(0 ${(48*(1-opening)).toFixed(2)}% 0 ${(48*(1-opening)).toFixed(2)}%)`:
+    !reduced&&transition==='wipe'?`inset(0 ${(100*(1-opening)).toFixed(2)}% 0 0)`:
     !reduced&&transition==='iris'?`circle(${(2+84*opening).toFixed(2)}% at 50% 50%)`:'none';
-   const glare=reduced||transition==='cut'?0:pulse(p,0,.065,.28);
-   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76,split:.55,negative:.38}[transition]||0)).toFixed(3);
+   if(transition==='split'){
+    const panels=win.querySelectorAll('.split-panel');
+    const offset=reduced?0:52*(1-opening);
+    panels[0].style.transform=`translateX(${-offset}vw)`;
+    panels[1].style.transform=`translateX(${offset}vw)`;
+   }
+   if(beat.dataset.framing==='ledger'){
+    const shift=reduced?0:(.5-p)*innerHeight*.85;
+    images.forEach(img=>img.style.transform=`translateY(${shift.toFixed(2)}px) scale(1.33)`);
+   }
+   const glare=reduced||transition==='cut'?0:pulse(p,0,.026,.16);
+   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76,split:.55,negative:.38,wipe:.16}[transition]||0)).toFixed(3);
    const recovery=clamp(p/.32);
-   img.style.filter=reduced||transition==='cut'?'none':
+   const imageFilter=reduced||transition==='cut'?'none':
     transition==='focus'?`blur(${(8*(1-recovery)).toFixed(2)}px) brightness(${(1.35-.35*recovery).toFixed(3)})`:
     transition==='negative'?`invert(${(1-recovery).toFixed(3)}) contrast(${(.7+.3*recovery).toFixed(3)})`:
     `brightness(${(2.1-1.1*recovery).toFixed(3)}) contrast(${(.56+.44*recovery).toFixed(3)})`;
+   images.forEach(img=>img.style.filter=imageFilter);
    vignette.style.opacity=reduced?0:(.12+.4*clamp((p-.17)/.48)).toFixed(3);
    grain.style.opacity=reduced?0:(transition==='cut'?.085:.055).toFixed(3);
   }else{
    win.style.clipPath='none';
-   img.style.filter='none';
+   images.forEach(img=>img.style.filter='none');
   }
  }
  if(kind!=='photo'){

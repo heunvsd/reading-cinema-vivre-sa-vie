@@ -67,6 +67,12 @@ def beat(event, index):
     duration = event["duration"]
     attrs = (f'data-kind="{kind}" data-duration="{duration}" data-chapter="{chapter}" '
              f'data-time="{time}"')
+    if kind == "intro":
+        return f'''<section class="beat intro-beat" {attrs} aria-label="Reading Cinema, Vivre sa vie">
+          <div class="intro-copy"><p class="intro-kicker">Reading Cinema</p><h1>Vivre sa vie</h1>
+          <p class="intro-ko" lang="ko">비브르 사 비</p><p class="intro-meta">Film en douze tableaux · 1962</p></div>
+          <span class="hint">Scroll to read ↓</span>
+        </section>'''
     if kind == "text":
         display_original = event.get("displayOriginal", event["original"])
         return f'''<section class="beat text-beat" {attrs} aria-label="{chapter}장, 영화 속 문자">
@@ -83,17 +89,23 @@ def beat(event, index):
         alt += ": " + event["original"].replace("\n", " / ")
     reveal = ' data-reveal="true"' if event.get("reveal") else ""
     transition = f' data-transition="{escape(event.get("transition", "cut"), quote=True)}"' if kind == "photo" else ""
-    framing = ' data-framing="pillarbox"' if kind == "photo" and asset.startswith("assets/film/") else ""
+    framing_value = event.get("framing", "pillarbox" if kind == "photo" and asset.startswith("assets/film/") else "")
+    framing = f' data-framing="{escape(framing_value, quote=True)}"' if framing_value else ""
     caption = (f'<p class="caption" lang="ko">{lines(event["ko"])}</p>'
                if kind in ("card", "direct") else "")
-    hint = '<span class="hint">Scroll to read ↓</span>' if index == 0 else ""
+    source = data_uri(asset)
+    if kind == "photo" and event.get("transition") == "split":
+        image = (f'<div class="split-panel split-left"><img src="{source}" alt="{escape(alt, quote=True)}" decoding="async"></div>'
+                 f'<div class="split-panel split-right" aria-hidden="true"><img src="{source}" alt="" decoding="async"></div>')
+    else:
+        image = f'<img src="{source}" alt="{escape(alt, quote=True)}" decoding="async">'
     return f'''<section class="beat image-beat {kind}-beat" {attrs}{reveal}{transition}{framing} aria-label="{escape(alt, quote=True)}">
-      <div class="image-window"><img src="{data_uri(asset)}" alt="{escape(alt, quote=True)}" decoding="async"></div>
-      {caption}{hint}
+      <div class="image-window">{image}</div>
+      {caption}
     </section>'''
 
 
-timeline = []
+timeline = [{"kind": "intro", "chapter": 0, "time": 0, "duration": 2.35}]
 for event in EVENTS:
     if event["kind"] == "chapter10_run":
         for i in range(event["from"], event["to"]):
