@@ -3,6 +3,8 @@ const durations=beats.map(beat=>Number(beat.dataset.duration));
 const starts=[];let total=0;for(const d of durations){starts.push(total);total+=d}
 const runway=document.querySelector('.runway');
 const exposure=document.querySelector('.exposure');
+const blackout=document.querySelector('.blackout');
+const lightLeak=document.querySelector('.light-leak');
 const vignette=document.querySelector('.vignette');
 const grain=document.querySelector('.grain');
 const noise=document.querySelector('#film-grain feTurbulence');
@@ -75,15 +77,45 @@ function render(){
     panels[0].style.transform=`translateX(${-offset}vw)`;
     panels[1].style.transform=`translateX(${offset}vw)`;
    }
+   if(transition==='splice'){
+    const panels=win.querySelectorAll('.splice-panel');
+    const offset=reduced?0:106*(1-opening);
+    panels.forEach((panel,i)=>panel.style.transform=`translateX(${i===1?offset:-offset}vw)`);
+   }
+   if(transition==='whip'&&!reduced){
+    const direction=index%2?1:-1;
+    win.style.transform=`translate3d(${(direction*36*(1-opening)).toFixed(2)}vw,0,0) scale(${zoom.toFixed(4)})`;
+   }
+   if(transition==='dissolve'){
+    win.querySelector('.ghost-image').style.opacity=reduced?0:(1-clamp(p/.58)).toFixed(3);
+   }
    if(beat.dataset.framing==='ledger'){
     const shift=reduced?0:(.5-p)*innerHeight*.85;
     images.forEach(img=>img.style.transform=`translateY(${shift.toFixed(2)}px) scale(1.33)`);
    }
-   const glare=reduced||transition==='cut'?0:pulse(p,0,.026,.16);
-   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76,split:.55,negative:.38,wipe:.16}[transition]||0)).toFixed(3);
+   const flash=beat.dataset.flash||(transition==='cut'||transition==='dissolve'?'none':'single');
+   let white=0,dark=0,beam=0;
+   if(!reduced){
+    const first=pulse(p,0,.065,.32);
+    if(flash==='single')white=first*({exposure:.98,gate:.76,iris:.88,frame:.84,focus:.7,negative:.7,wipe:.72,split:.84,splice:.9,whip:.8}[transition]||.88);
+    if(flash==='double')white=Math.max(.96*pulse(p,0,.045,.17),.86*pulse(p,.19,.25,.38));
+    if(flash==='shutter'){
+     white=.95*pulse(p,0,.045,.17);
+     dark=.92*pulse(p,.15,.21,.32);
+    }
+    if(flash==='sweep'){
+     white=.42*pulse(p,0,.045,.14);
+     beam=.96*pulse(p,0,.16,.36);
+    }
+   }
+   exposure.style.opacity=white.toFixed(3);
+   blackout.style.opacity=dark.toFixed(3);
+   lightLeak.style.opacity=beam.toFixed(3);
+   lightLeak.style.transform=`translate3d(${(160*clamp(p/.36)).toFixed(2)}vw,0,0)`;
    const recovery=clamp(p/.32);
-   const imageFilter=reduced||transition==='cut'?'none':
+   const imageFilter=reduced||transition==='cut'||transition==='dissolve'?'none':
     transition==='focus'?`blur(${(8*(1-recovery)).toFixed(2)}px) brightness(${(1.35-.35*recovery).toFixed(3)})`:
+    transition==='whip'?`blur(${(13*(1-recovery)).toFixed(2)}px) contrast(${(.72+.28*recovery).toFixed(3)})`:
     transition==='negative'?`invert(${(1-recovery).toFixed(3)}) contrast(${(.7+.3*recovery).toFixed(3)})`:
     `brightness(${(2.1-1.1*recovery).toFixed(3)}) contrast(${(.56+.44*recovery).toFixed(3)})`;
    images.forEach(img=>img.style.filter=imageFilter);
@@ -96,6 +128,8 @@ function render(){
  }
  if(kind!=='photo'){
   exposure.style.opacity=0;
+  blackout.style.opacity=0;
+  lightLeak.style.opacity=0;
   vignette.style.opacity=0;
   grain.style.opacity=reduced?0:kind==='card'?.035:.02;
  }

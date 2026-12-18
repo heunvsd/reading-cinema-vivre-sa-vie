@@ -89,6 +89,7 @@ def beat(event, index):
         alt += ": " + event["original"].replace("\n", " / ")
     reveal = ' data-reveal="true"' if event.get("reveal") else ""
     transition = f' data-transition="{escape(event.get("transition", "cut"), quote=True)}"' if kind == "photo" else ""
+    flash = f' data-flash="{escape(event["flash"], quote=True)}"' if kind == "photo" and event.get("flash") else ""
     framing_value = event.get("framing", "pillarbox" if kind == "photo" and asset.startswith("assets/film/") else "")
     framing = f' data-framing="{escape(framing_value, quote=True)}"' if framing_value else ""
     caption = (f'<p class="caption" lang="ko">{lines(event["ko"])}</p>'
@@ -97,9 +98,21 @@ def beat(event, index):
     if kind == "photo" and event.get("transition") == "split":
         image = (f'<div class="split-panel split-left"><img src="{source}" alt="{escape(alt, quote=True)}" decoding="async"></div>'
                  f'<div class="split-panel split-right" aria-hidden="true"><img src="{source}" alt="" decoding="async"></div>')
+    elif kind == "photo" and event.get("transition") == "splice":
+        panels = []
+        for part in ("top", "middle", "bottom"):
+            aria = "" if part == "top" else ' aria-hidden="true"'
+            image_alt = escape(alt, quote=True) if part == "top" else ""
+            panels.append(f'<div class="splice-panel splice-{part}"{aria}>'
+                          f'<img src="{source}" alt="{image_alt}" decoding="async"></div>')
+        image = "".join(panels)
+    elif kind == "photo" and event.get("transition") == "dissolve":
+        ghost_source = data_uri(event["ghostAsset"])
+        image = (f'<img src="{source}" alt="{escape(alt, quote=True)}" decoding="async">'
+                 f'<img class="ghost-image" src="{ghost_source}" alt="" aria-hidden="true" decoding="async">')
     else:
         image = f'<img src="{source}" alt="{escape(alt, quote=True)}" decoding="async">'
-    return f'''<section class="beat image-beat {kind}-beat" {attrs}{reveal}{transition}{framing} aria-label="{escape(alt, quote=True)}">
+    return f'''<section class="beat image-beat {kind}-beat" {attrs}{reveal}{transition}{flash}{framing} aria-label="{escape(alt, quote=True)}">
       <div class="image-window">{image}</div>
       {caption}
     </section>'''
@@ -116,6 +129,7 @@ for event in EVENTS:
                 "duration": event["duration"],
                 "reveal": bool(event.get("reveal") and i == event["from"]),
                 "transition": event.get("transition", "cut") if i == event["from"] else "cut",
+                "flash": event.get("flashMap", {}).get(str(i)),
             })
     else:
         timeline.append(event)
@@ -132,6 +146,8 @@ __STYLE__
 <main class="screen" aria-label="Reading Cinema — 비브르 사 비의 화면 속 문자">__BEATS__</main>
 <div class="runway" aria-hidden="true"></div>
 <div class="exposure" aria-hidden="true"></div>
+<div class="blackout" aria-hidden="true"></div>
+<div class="light-leak" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="film-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" seed="5"/></filter><rect width="100%" height="100%" filter="url(#film-grain)"/></svg>
 <script>
