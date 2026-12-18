@@ -1,27 +1,31 @@
-﻿chapter,time_seconds,timecode,kind,original,korean,capture,reason
-1,187,00:03:07,card,UN BISTROT - NANA VEUT ABANDONNER - PAUL - L'APPAREIL A SOUS,카페 · 나나는 떠나려 한다 · 폴 · 동전 투입식 기계,assets/film/card_187.png,이후의 일을 먼저 열거하는 1장 제목 카드. 영화가 문자만 직접 보여준다.
-2,584,00:09:44,card,LE MAGASIN DE DISQUES-DEUX MILLE FRANCS - NANA VIT SA VIE,음반 가게 · 2천 프랑 · 나나는 자기 삶을 산다,assets/film/card_584.png,2장 제목 카드. 생계와 제목의 문장이 한 화면에 놓인다.
-3,795,00:13:15,card,LA CONCIERGE - PAUL - LA PASSION DE JEANNE D'ARC - UN JOURNALISTE,관리인 · 폴 · 잔 다르크의 수난 · 한 기자,assets/film/card_795.png,3장 제목 카드가 영화 속 영화의 등장을 예고한다.
-3,950,00:15:50,direct,Quelle mort ?,어떤 죽음?,assets/film/joan_02.png,나나가 극장에서 보는 영화 속 영화의 독립된 문자 화면. 대사 자막 오버레이가 아니다.
-3,975,00:16:15,direct,"Dis-moi comment peux-tu toujours
+﻿film,chapter,time_seconds,timecode,kind,original,korean,capture,reason
+Vivre sa vie,1,187,00:03:07,card,UN BISTROT - NANA VEUT ABANDONNER - PAUL - L'APPAREIL A SOUS,카페 · 나나는 떠나려 한다 · 폴 · 동전 투입식 기계,assets/film/card_187.png,이후의 일을 먼저 열거하는 1장 제목 카드. 영화가 문자만 직접 보여준다.
+Vivre sa vie,2,584,00:09:44,card,LE MAGASIN DE DISQUES-DEUX MILLE FRANCS - NANA VIT SA VIE,음반 가게 · 2천 프랑 · 나나는 자기 삶을 산다,assets/film/card_584.png,2장 제목 카드. 생계와 제목의 문장이 한 화면에 놓인다.
+Vivre sa vie,3,795,00:13:15,card,LA CONCIERGE - PAUL - LA PASSION DE JEANNE D'ARC - UN JOURNALISTE,관리인 · 폴 · 잔 다르크의 수난 · 한 기자,assets/film/card_795.png,3장 제목 카드가 영화 속 영화의 등장을 예고한다.
+Vivre sa vie,3,921,00:15:21,direct,"Nous sommes venus pour te préparer
+à la mort !",우리는 너를 죽음에 대비시키러 왔다!,assets/film/filmtext_921.jpg,극중 화면이 문자만 직접 보여주는 독립된 카드. 원본 프레임을 그대로 사용했다.
+Vivre sa vie,3,939,00:15:39,direct,Est-ce maintenant déjà ?,벌써 지금인가요?,assets/film/filmtext_939.jpg,극중 화면이 문자만 직접 보여주는 독립된 카드. 원본 프레임을 그대로 사용했다.
+Vivre sa vie,3,950,00:15:50,direct,Quelle mort ?,어떤 죽음?,assets/film/joan_02.png,나나가 극장에서 보는 영화 속 영화의 독립된 문자 화면. 대사 자막 오버레이가 아니다.
+Vivre sa vie,3,957,00:15:57,direct,Sur le bûcher !,화형대에서!,assets/film/filmtext_957.jpg,극중 화면이 문자만 직접 보여주는 독립된 카드. 원본 프레임을 그대로 사용했다.
+Vivre sa vie,3,975,00:16:15,direct,"Dis-moi comment peux-tu toujours
 croire que tu es envoyée par Dieu ?","말해 봐, 어떻게 아직도 네가
 신의 보내심을 받았다고 믿을 수 있니?",assets/film/joan_975.png,극중 영화가 흰 바탕에 문장을 직접 보여주는 독립된 문자 화면. 인물 위에 얹힌 자막이 아니다.
-3,985,00:16:25,direct,"Dieu sait où il nous mène,
+Vivre sa vie,3,985,00:16:25,direct,"Dieu sait où il nous mène,
 nous ne comprenons la route
 qu'au terme de notre chemin !","신은 우리를 어디로 이끄는지 아신다.
 우리는 여정의 끝에서야 그 길을 이해한다!",assets/film/joan_985.png,이어지는 극중 영화의 독립된 문자 화면. 신앙과 길의 이미지를 문장으로 제시한다.
-3,1000,00:16:40,direct,"Oui, je suis son enfant !","그래요, 저는 그분의 자식입니다!",assets/film/joan_07.png,영화 속 영화가 문자만 직접 보여주는 화면. 자막 오버레이와 구분해 원본 프레임으로 제시한다.
-4,1267,00:21:07,card,LA POLICE - INTERROGATOIRE DE NANA,경찰 · 나나의 심문,assets/film/card_1267.png,4장 제목 카드가 장면을 문서처럼 분류한다.
-5,1442,00:24:02,card,LES BOULEVARDS EXTÉRIEURS - LE PREMIER HOMME - LA CHAMBRE,외곽 대로 · 첫 남자 · 방,assets/film/card_1442.png,5장 제목 카드. 장소와 사건을 짧은 명사구로 잇는다.
-5,1500,00:25:00,text,"LE MAILLOT-PALACE
+Vivre sa vie,3,1000,00:16:40,direct,"Oui, je suis son enfant !","그래요, 저는 그분의 자식입니다!",assets/film/joan_07.png,영화 속 영화가 문자만 직접 보여주는 화면. 자막 오버레이와 구분해 원본 프레임으로 제시한다.
+Vivre sa vie,4,1267,00:21:07,card,LA POLICE - INTERROGATOIRE DE NANA,경찰 · 나나의 심문,assets/film/card_1267.png,4장 제목 카드가 장면을 문서처럼 분류한다.
+Vivre sa vie,5,1442,00:24:02,card,LES BOULEVARDS EXTÉRIEURS - LE PREMIER HOMME - LA CHAMBRE,외곽 대로 · 첫 남자 · 방,assets/film/card_1442.png,5장 제목 카드. 장소와 사건을 짧은 명사구로 잇는다.
+Vivre sa vie,5,1500,00:25:00,text,"LE MAILLOT-PALACE
 TOUS LES JOURS
 PERMANENT
 DE 14 H À 24 H","마이요 팔라스 극장
 매일
 상시 상영
 14시부터 24시까지",assets/film/scene_1500.png,나나가 서 있는 극장 앞 포스터. 극장과 기다리는 인물이 한 프레임에서 관계를 맺는다. 보이는 줄만 기록했다.
-6,1727,00:28:47,card,RENCONTRE AVEC YVETTE - UN CAFÉ DE BANLIEUE-RAOUL-MITRAILLADE DEHORS,이베트와의 만남 · 교외 카페 · 라울 · 밖의 기관총 사격,assets/film/card_1727.png,6장 제목 카드. 만남과 돌발 사건을 같은 문장에 놓는다.
-6,2200,00:36:40,text,"Vendredi
+Vivre sa vie,6,1727,00:28:47,card,RENCONTRE AVEC YVETTE - UN CAFÉ DE BANLIEUE-RAOUL-MITRAILLADE DEHORS,이베트와의 만남 · 교외 카페 · 라울 · 밖의 기관총 사격,assets/film/card_1727.png,6장 제목 카드. 만남과 돌발 사건을 같은 문장에 놓는다.
+Vivre sa vie,6,2200,00:36:40,text,"Vendredi
 Yvette 17
 Germaine 4
 Monique 17
@@ -30,26 +34,63 @@ Monique 17
 제르멘 4
 모니크 17
 손님 응대 38회",assets/film/scene_2200.jpg,"6장 끝에 장부가 화면을 채운다. 이베트 등 이름 옆 횟수와 합계가 명확히 읽히며, 카페의 대화가 숫자로 바뀐다. 흐린 메모와 잘린 금액은 전사하지 않았다."
-7,2246,00:37:26,card,LA LETTRE - ENCORE RAOUL - LES CHAMPS ELYSÉES,편지 · 다시 라울 · 샹젤리제,assets/film/card_2246.png,7장 제목 카드. 이어지는 손글씨 장면의 읽기를 예고한다.
-7,2300,00:38:20,text,"Paris, le 30 mars.
+Vivre sa vie,7,2246,00:37:26,card,LA LETTRE - ENCORE RAOUL - LES CHAMPS ELYSÉES,편지 · 다시 라울 · 샹젤리제,assets/film/card_2246.png,7장 제목 카드. 이어지는 손글씨 장면의 읽기를 예고한다.
+Vivre sa vie,7,2300,00:38:20,text,"Paris, le 30 mars.
 Chère Madame,","파리, 3월 30일.
 친애하는 부인께,",assets/film/scene_2300.png,7장 표제의 ‘편지’가 실제 종이 위에 나타난다. 뒷부분은 쓰는 중이고 일부가 가려져 있어 전사하지 않았다.
-7,2366,00:39:26,text,"Je serai heureuse d'avoir
+Vivre sa vie,7,2326,00:38:46,text,"Une amie qui a travaillé
+chez vous m'a donné la
+adresse de votre maison.","그곳에서 일했던 친구가
+부인의 집 주소를 알려주었습니다.",assets/film/filmtext_2326.jpg,나나의 편지에 집 주소를 알게 된 경위가 직접 쓰인다. 화면의 ‘la adresse’ 표기를 교정하지 않고 옮겼다.
+Vivre sa vie,7,2366,00:39:26,text,"Je serai heureuse d'avoir
 une place chez vous.
 J'ai 22 ans.","그곳에서 일할 자리를 얻으면 기쁘겠습니다.
 저는 22살입니다.",assets/film/scene_2366.jpg,나나가 쓰는 편지에 자신의 소망과 나이가 나타난다. 화면에서 읽히는 세 줄만 전사했다.
-7,2457,00:40:57,text,Je suis jolie.,저는 예쁩니다.,assets/film/scene_2457.jpg,편지의 자기소개 중 명확히 읽히는 짧은 문장. 뒤의 가려진 문장은 전사하지 않았다.
-8,2779,00:46:19,card,LES APRÈS-MIDI - L'ARGENT - LES LAVABOS - LE PLAISIR - LES HÔTELS,오후들 · 돈 · 세면대 · 쾌락 · 호텔들,assets/film/card_2779.png,8장 제목 카드. 병렬로 나열된 단어가 장의 리듬을 만든다.
-9,3021,00:50:21,card,UN JEUNE HOMME - LUIGI - NANA SE DEMANDE SI ELLE EST HEUREUSE,한 청년 · 루이지 · 나나는 자신이 행복한지 묻는다,assets/film/card_3021.png,9장 제목 카드. ‘행복’이라는 물음을 처음 문자로 전면에 세운다.
-10,3458,00:57:38,card,LE TROTTOIR - UN TYPE - LE BONHEUR N'EST PAS GAI,인도 · 한 남자 · 행복은 즐겁지 않다,assets/film/card_3458.png,기존 프로토타입의 시작 화면이던 10장 제목 카드. 9장의 행복 질문을 이어받는다.
-10,3500,00:58:20,text,"UN COMBINARD
+Vivre sa vie,7,2457,00:40:57,text,Je suis jolie.,저는 예쁩니다.,assets/film/scene_2457.jpg,편지의 자기소개 중 명확히 읽히는 짧은 문장. 뒤의 가려진 문장은 전사하지 않았다.
+Vivre sa vie,7,2466,00:41:06,text,"Je mesure un mètre 69.
+Mes cheveux sont courts,
+mais ils repoussent très vite.","제 키는 1미터 69입니다.
+머리는 짧지만 아주 빨리 자랍니다.",assets/film/filmtext_2466.jpg,나나가 편지에 자신의 키와 머리 모양을 적는다. 화면에서 완전히 읽히는 문장만 전사했다.
+Vivre sa vie,8,2779,00:46:19,card,LES APRÈS-MIDI - L'ARGENT - LES LAVABOS - LE PLAISIR - LES HÔTELS,오후들 · 돈 · 세면대 · 쾌락 · 호텔들,assets/film/card_2779.png,8장 제목 카드. 병렬로 나열된 단어가 장의 리듬을 만든다.
+Vivre sa vie,9,3021,00:50:21,card,UN JEUNE HOMME - LUIGI - NANA SE DEMANDE SI ELLE EST HEUREUSE,한 청년 · 루이지 · 나나는 자신이 행복한지 묻는다,assets/film/card_3021.png,9장 제목 카드. ‘행복’이라는 물음을 처음 문자로 전면에 세운다.
+Vivre sa vie,10,3458,00:57:38,card,LE TROTTOIR - UN TYPE - LE BONHEUR N'EST PAS GAI,인도 · 한 남자 · 행복은 즐겁지 않다,assets/film/card_3458.png,기존 프로토타입의 시작 화면이던 10장 제목 카드. 9장의 행복 질문을 이어받는다.
+Vivre sa vie,10,3500,00:58:20,text,"UN COMBINARD
 UN MYSTIFICATEUR
 UN EMBOBINEUR","잔꾀를 부리는 사람
 사람을 속이는 사람
 말로 구슬려 속이는 사람",assets/chapter10/010.jpg,나나 뒤의 포스터에서 세 단어가 모두 읽히는 프레임. 잘린 제목 문구는 전사하지 않고 반복도 한 번으로 줄였다.
-11,3798,01:03:18,card,PLACE DU CHÂTELET - L'INCONNU - NANA FAIT DE LA PHILOSOPHIE SANS LE SAVOIR,샤틀레 광장 · 낯선 사람 · 나나는 모르는 사이 철학을 한다,assets/film/card_3798.png,11장 제목 카드. 장면의 대화를 보기 전에 철학이라는 이름을 붙인다.
-12,4448,01:14:08,card,ENCORE LE JEUNE HOMME - LE PORTRAIT OVALE - RAOUL REVEND NANA,다시 그 청년 · 타원형 초상화 · 라울은 나나를 다시 판다,assets/film/card_4448.png,12장 제목 카드. 곧 화면에 나타날 책의 제목을 먼저 밝힌다.
-12,4500,01:15:00,text,"EDGAR POE
+Vivre sa vie,11,3798,01:03:18,card,PLACE DU CHÂTELET - L'INCONNU - NANA FAIT DE LA PHILOSOPHIE SANS LE SAVOIR,샤틀레 광장 · 낯선 사람 · 나나는 모르는 사이 철학을 한다,assets/film/card_3798.png,11장 제목 카드. 장면의 대화를 보기 전에 철학이라는 이름을 붙인다.
+Vivre sa vie,12,4448,01:14:08,card,ENCORE LE JEUNE HOMME - LE PORTRAIT OVALE - RAOUL REVEND NANA,다시 그 청년 · 타원형 초상화 · 라울은 나나를 다시 판다,assets/film/card_4448.png,12장 제목 카드. 곧 화면에 나타날 책의 제목을 먼저 밝힌다.
+Vivre sa vie,12,4500,01:15:00,text,"EDGAR POE
 ŒUVRES COMPLÈTES","에드거 앨런 포
 전집",assets/film/scene_4500.png,청년이 읽는 책 표지. 장 제목의 ‘타원형 초상화’와 실제 소품을 연결한다. 작은 글씨는 전사하지 않았다.
-12,4926,01:22:06,text,RESTAURANT DES STUDIOS,스튜디오 레스토랑,assets/film/scene_4926.jpg,마지막 거리 장면에서 인물들 바로 뒤 건물 정면에 크게 쓰인 글. 장소를 밝히면서 화면의 사건과 함께 남는다.
+Vivre sa vie,12,4926,01:22:06,text,RESTAURANT DES STUDIOS,스튜디오 레스토랑,assets/film/scene_4926.jpg,마지막 거리 장면에서 인물들 바로 뒤 건물 정면에 크게 쓰인 글. 장소를 밝히면서 화면의 사건과 함께 남는다.
+Vivre sa vie,12,5004,01:23:24,direct,FIN,끝,assets/film/filmtext_5004.jpg,극중 화면이 문자만 직접 보여주는 독립된 카드. 원본 프레임을 그대로 사용했다.
+Bande à part,0,45,00:00:45,direct,BANDE À PART,국외자들,assets/bande/0045.jpg,첫 타이틀이 인물의 얼굴 위에 겹쳐 쓰이며 영화의 제목을 직접 제시한다.
+Bande à part,0,875,00:14:35,text,"tou bi or
+not tou bi
+contre votre
+poitrine,
+it iz ze question?","존재할까, 말까
+당신의 가슴에 기대어
+그것이 문제다?",assets/bande/0875.jpg,아르튀르가 수업 중 건넨 쪽지의 프랑스어와 영어 발음 표기가 화면 전체를 차지한다. 철자와 줄바꿈을 화면 그대로 옮겼다.
+Bande à part,0,915,00:15:15,text,"Vous avez l’air démodée
+avec cette coiffure.","그 머리 모양은
+유행에 뒤처져 보여요.",assets/bande/0915.jpg,교실에서 건넨 두 번째 쪽지. 오딜의 머리 모양을 직접 가리키는 문장이라 다음 얼굴 클로즈업의 읽는 방식이 달라진다.
+Une femme mariée,0,35,00:00:35,direct,UNE FEMME MARIÉE,결혼한 여자,assets/femme/0035.jpg,검은 화면 위에 제목이 원본 영화 타이포그래피로 직접 제시된다.
+Une femme mariée,0,45,00:00:45,direct,"FRAGMENTS D’UN FILM
+TOURNÉ EN 1964",1964년에 촬영한 영화의 단편들,assets/femme/0045.jpg,영화가 자신을 완결된 이야기 대신 단편의 묶음으로 선언하는 원본 타이틀 카드다.
+Une femme mariée,0,58,00:00:58,direct,EN NOIR,검정으로,assets/femme/0058.jpg,흰 화면에 검정 문자로 나타나는 카드. 다음 검은 카드와 함께 영화의 흑백 형식을 화면 자체의 대비로 선언한다.
+Une femme mariée,0,60,00:01:00,direct,ET BLANC,그리고 흰색으로,assets/femme/0060.jpg,직전 EN NOIR 카드의 흰색 화면을 검정으로 뒤집으며 흑백의 짝을 완성한다.
+Une femme mariée,0,1080,00:18:00,text,"VIVRE MIEUX
+AVEC MARIE CLAIRE","마리 클레르와 함께
+더 나은 삶을",assets/femme/1080.jpg,주인공이 지나는 가판대 중앙의 광고 문구. 여성 잡지가 제안하는 삶의 표준을 장면 자체가 보여준다.
+Une femme mariée,0,1081,00:18:01,text,"LA FEMME
+LE CRIME
+ET L’AMOUR","여자, 범죄
+그리고 사랑",assets/femme/1080.jpg,같은 가판대에 놓인 잡지 표지 문구. 영화 제목의 ‘여자’를 범죄와 사랑이라는 매체의 분류와 나란히 읽게 한다.
+Une femme mariée,0,4320,01:12:00,text,"Jusqu’où
+une femme
+peut-elle aller
+EN AMOUR","사랑에서 여자는
+어디까지 갈 수 있는가",assets/femme/4320.jpg,신문 가판대의 제목을 영화가 화면 중앙에 따로 보여 준다. ‘여자’와 ‘사랑’이라는 단어가 영화의 질문을 직접 드러낸다.

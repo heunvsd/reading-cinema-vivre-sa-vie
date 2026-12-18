@@ -37,10 +37,8 @@ function render(){
   roll.style.transform=`translate3d(0,${((1-p)*distance-roll.offsetHeight).toFixed(2)}px,0)`;
  }else if(kind==='intro'){
   const end=reduced?1:clamp((.94-p)/.18);
-  beat.querySelector('.intro-kicker').style.opacity=end;
   beat.querySelector('h1').style.opacity=reduced?1:(.42+.58*clamp(p/.2))*end;
-  beat.querySelector('.intro-ko').style.opacity=reduced?1:clamp((p-.22)/.17)*end;
-  beat.querySelector('.intro-meta').style.opacity=reduced?1:clamp((p-.36)/.14)*end;
+  beat.querySelector('.intro-author').style.opacity=reduced?1:clamp((p-.22)/.17)*end;
   beat.querySelector('.intro-copy').style.transform=reduced?'none':`translateY(${(-8*p).toFixed(2)}px) scale(${(.94+.11*p).toFixed(3)})`;
  }else if(kind==='text'){
    beat.querySelectorAll('.original .line').forEach((line,i)=>{
@@ -58,7 +56,7 @@ function render(){
   const win=beat.querySelector('.image-window');
   const images=win.querySelectorAll('img');
   const reveal=beat.dataset.reveal==='true';
-  const zoom=kind==='card' ? 1+.07*p : reveal ? .58+.68*p : kind==='photo'&&beat.dataset.transition==='cut' ? .98+.14*p : 1+.2*p;
+  const zoom=kind==='card' ? 1+.07*p : beat.dataset.framing==='document' ? 1 : reveal ? .58+.68*p : kind==='photo'&&beat.dataset.transition==='cut' ? .98+.14*p : 1+.2*p;
   const drift=kind==='photo'&&!reveal&&!reduced?(p-.5)*12*(index%2?1:-1):0;
   win.style.transform=reduced?'none':`translate3d(${drift.toFixed(2)}px,0,0) scale(${zoom.toFixed(4)})`;
   const caption=beat.querySelector('.caption');
@@ -69,6 +67,7 @@ function render(){
    const opening=clamp(p/.34);
    const gap=(44*(1-opening)).toFixed(2);
    win.style.clipPath=!reduced&&transition==='gate'?`inset(${gap}% 0 ${gap}% 0)`:
+    !reduced&&transition==='slit'?`inset(0 ${(48*(1-opening)).toFixed(2)}% 0 ${(48*(1-opening)).toFixed(2)}%)`:
     !reduced&&transition==='wipe'?`inset(0 ${(100*(1-opening)).toFixed(2)}% 0 0)`:
     !reduced&&transition==='iris'?`circle(${(2+84*opening).toFixed(2)}% at 50% 50%)`:'none';
    if(transition==='split'){
@@ -82,12 +81,23 @@ function render(){
     const offset=reduced?0:106*(1-opening);
     panels.forEach((panel,i)=>panel.style.transform=`translateX(${i===1?offset:-offset}vw)`);
    }
+   if(transition==='triptych'){
+    win.querySelectorAll('.triptych-panel').forEach((panel,i)=>{
+     const offset=reduced?0:112*(1-opening)*(i===1?-1:1);
+     panel.style.transform=`translateY(${offset.toFixed(2)}vh)`;
+    });
+   }
    if(transition==='whip'&&!reduced){
     const direction=index%2?1:-1;
     win.style.transform=`translate3d(${(direction*36*(1-opening)).toFixed(2)}vw,0,0) scale(${zoom.toFixed(4)})`;
    }
    if(transition==='dissolve'){
     win.querySelector('.ghost-image').style.opacity=reduced?0:(1-clamp(p/.58)).toFixed(3);
+   }
+   if(transition==='echo'){
+    const ghost=win.querySelector('.ghost-image');
+    ghost.style.opacity=reduced?0:(.78*(1-clamp(p/.43))).toFixed(3);
+    ghost.style.transform=reduced?'none':`translate3d(${(18*(1-opening)).toFixed(2)}vw,${(5*(1-opening)).toFixed(2)}vh,0)`;
    }
    if(beat.dataset.framing==='ledger'){
     const shift=reduced?0:(.5-p)*innerHeight*.85;
@@ -97,7 +107,7 @@ function render(){
    let white=0,dark=0,beam=0;
    if(!reduced){
     const first=pulse(p,0,.065,.32);
-    if(flash==='single')white=first*({exposure:.98,gate:.76,iris:.88,frame:.84,focus:.7,negative:.7,wipe:.72,split:.84,splice:.9,whip:.8}[transition]||.88);
+    if(flash==='single')white=first*({exposure:.98,gate:.76,iris:.88,frame:.84,focus:.7,negative:.7,wipe:.72,split:.84,splice:.9,triptych:.72,slit:.76,echo:.38,whip:.8}[transition]||.88);
     if(flash==='double')white=Math.max(.96*pulse(p,0,.045,.17),.86*pulse(p,.19,.25,.38));
     if(flash==='shutter'){
      white=.95*pulse(p,0,.045,.17);
@@ -113,7 +123,7 @@ function render(){
    lightLeak.style.opacity=beam.toFixed(3);
    lightLeak.style.transform=`translate3d(${(160*clamp(p/.36)).toFixed(2)}vw,0,0)`;
    const recovery=clamp(p/.32);
-   const imageFilter=reduced||transition==='cut'||transition==='dissolve'?'none':
+   const imageFilter=reduced||transition==='cut'||transition==='dissolve'||transition==='echo'?'none':
     transition==='focus'?`blur(${(8*(1-recovery)).toFixed(2)}px) brightness(${(1.35-.35*recovery).toFixed(3)})`:
     transition==='whip'?`blur(${(13*(1-recovery)).toFixed(2)}px) contrast(${(.72+.28*recovery).toFixed(3)})`:
     transition==='negative'?`invert(${(1-recovery).toFixed(3)}) contrast(${(.7+.3*recovery).toFixed(3)})`:
