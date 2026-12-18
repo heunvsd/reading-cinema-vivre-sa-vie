@@ -1,0 +1,217 @@
+{
+  "tracks": [
+    {
+      "id": "vivre-01",
+      "film": "vivre",
+      "source_start": 42,
+      "duration": 22,
+      "asset": "assets/audio/vivre-01.mp3"
+    },
+    {
+      "id": "vivre-02",
+      "film": "vivre",
+      "source_start": 91,
+      "duration": 22,
+      "asset": "assets/audio/vivre-02.mp3"
+    },
+    {
+      "id": "vivre-03",
+      "film": "vivre",
+      "source_start": 130,
+      "duration": 26,
+      "asset": "assets/audio/vivre-03.mp3"
+    },
+    {
+      "id": "vivre-04",
+      "film": "vivre",
+      "source_start": 4448,
+      "duration": 24,
+      "asset": "assets/audio/vivre-04.mp3"
+    },
+    {
+      "id": "vivre-05",
+      "film": "vivre",
+      "source_start": 4714,
+      "duration": 39,
+      "asset": "assets/audio/vivre-05.mp3"
+    },
+    {
+      "id": "bande-01",
+      "film": "bande",
+      "source_start": 22,
+      "duration": 27,
+      "asset": "assets/audio/bande-01.mp3"
+    },
+    {
+      "id": "bande-02",
+      "film": "bande",
+      "source_start": 114,
+      "duration": 17,
+      "asset": "assets/audio/bande-02.mp3"
+    },
+    {
+      "id": "bande-03",
+      "film": "bande",
+      "source_start": 257,
+      "duration": 18,
+      "asset": "assets/audio/bande-03.mp3"
+    },
+    {
+      "id": "bande-04",
+      "film": "bande",
+      "source_start": 2845,
+      "duration": 32,
+      "asset": "assets/audio/bande-04.mp3"
+    },
+    {
+      "id": "bande-05",
+      "film": "bande",
+      "source_start": 2960,
+      "duration": 36,
+      "asset": "assets/audio/bande-05.mp3"
+    },
+    {
+      "id": "femme-01",
+      "film": "femme",
+      "source_start": 34,
+      "duration": 25,
+      "asset": "assets/audio/femme-01.mp3"
+    },
+    {
+      "id": "femme-02",
+      "film": "femme",
+      "source_start": 207,
+      "duration": 16,
+      "asset": "assets/audio/femme-02.mp3"
+    },
+    {
+      "id": "femme-03",
+      "film": "femme",
+      "source_start": 360,
+      "duration": 18,
+      "asset": "assets/audio/femme-03.mp3"
+    },
+    {
+      "id": "femme-04",
+      "film": "femme",
+      "source_start": 2745,
+      "duration": 55,
+      "asset": "assets/audio/femme-04.mp3"
+    },
+    {
+      "id": "femme-05",
+      "film": "femme",
+      "source_start": 2855,
+      "duration": 40,
+      "asset": "assets/audio/femme-05.mp3"
+    }
+  ],
+  "sequence": {
+    "vivre": [
+      {
+        "at": 0,
+        "cue": "vivre-01"
+      },
+      {
+        "at": 584,
+        "cue": "vivre-02"
+      },
+      {
+        "at": 921,
+        "cue": "vivre-03"
+      },
+      {
+        "at": 1267,
+        "cue": "vivre-01"
+      },
+      {
+        "at": 1727,
+        "cue": "vivre-02"
+      },
+      {
+        "at": 2246,
+        "cue": "vivre-03"
+      },
+      {
+        "at": 2779,
+        "cue": "vivre-01"
+      },
+      {
+        "at": 3458,
+        "cue": "vivre-02"
+      },
+      {
+        "at": 3798,
+        "cue": "vivre-03"
+      },
+      {
+        "at": 4448,
+        "cue": "vivre-04"
+      },
+      {
+        "at": 4714,
+        "cue": "vivre-05"
+      }
+    ],
+    "bande": [
+      {
+        "at": 0,
+        "cue": "bande-01"
+      },
+      {
+        "at": 720,
+        "cue": "bande-02"
+      },
+      {
+        "at": 875,
+        "cue": "bande-03"
+      },
+      {
+        "at": 2620,
+        "cue": "bande-04"
+      },
+      {
+        "at": 3145,
+        "cue": "bande-05"
+      }
+    ],
+    "femme": [
+      {
+        "at": 0,
+        "cue": "femme-01"
+      },
+      {
+        "at": 630,
+        "cue": "femme-02"
+      },
+      {
+        "at": 970,
+        "cue": "femme-03"
+      },
+      {
+        "at": 1995,
+        "cue": "femme-04"
+      },
+      {
+        "at": 2820,
+        "cue": "femme-05"
+      },
+      {
+        "at": 4215,
+        "cue": "femme-02"
+      },
+      {
+        "at": 4820,
+        "cue": "femme-03"
+      },
+      {
+        "at": 5175,
+        "cue": "femme-04"
+      },
+      {
+        "at": 5590,
+        "cue": "femme-05"
+      }
+    ]
+  }
+}

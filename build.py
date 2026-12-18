@@ -13,6 +13,7 @@ EXTRA = json.loads((ROOT / "extra_content.json").read_text(encoding="utf-8"))
 CHAPTER10 = json.loads((ROOT / "chapter10.json").read_text(encoding="utf-8"))
 CREDITS_EN = json.loads((ROOT / "credits_en.json").read_text(encoding="utf-8"))
 CREDITS_EXTRA_EN = json.loads((ROOT / "credits_extra_en.json").read_text(encoding="utf-8"))
+SOUNDTRACK = json.loads((ROOT / "soundtrack.json").read_text(encoding="utf-8"))
 FILM_TITLES = {"vivre": "Vivre sa vie", "bande": "Bande à part", "femme": "Une femme mariée"}
 FONT_ASSET = "assets/fonts/source-sans-pro-latin-400-normal.woff2"
 STYLE = (ROOT / "style.css").read_text(encoding="utf-8").replace(
@@ -26,6 +27,16 @@ def data_uri(asset):
     path = ROOT / asset
     mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
     return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
+
+
+def soundtrack_markup():
+    audio = "".join(
+        f'<audio id="sound-{escape(track["id"], quote=True)}" '
+        f'preload="none" src="data:audio/mpeg;base64,{b64encode((ROOT / track["asset"]).read_bytes()).decode("ascii")}"></audio>'
+        for track in SOUNDTRACK["tracks"]
+    )
+    plan = json.dumps(SOUNDTRACK["sequence"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<div hidden aria-hidden="true">{audio}</div><script id="soundtrack-plan" type="application/json">{plan}</script>'
 
 
 def lines(value):
@@ -176,6 +187,8 @@ html = '''<!doctype html>
 __STYLE__
 </style></head><body>
 <main class="screen" aria-label="Reading Cinema — 세 편의 영화 속 문자">__BEATS__</main>
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on the film soundtrack"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Sound on</span></button>
+__AUDIO__
 <div class="runway" aria-hidden="true"></div>
 <div class="exposure" aria-hidden="true"></div>
 <div class="blackout" aria-hidden="true"></div>
@@ -187,7 +200,7 @@ __SCRIPT__
 </script></body></html>'''
 
 output = ROOT / "index.html"
-rendered = html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", STYLE).replace("__SCRIPT__", SCRIPT)
+rendered = html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", STYLE).replace("__AUDIO__", soundtrack_markup()).replace("__SCRIPT__", SCRIPT)
 output.write_text("\n".join(line.rstrip() for line in rendered.splitlines()) + "\n", encoding="utf-8")
 
 with (ROOT / "findings.csv").open("w", newline="", encoding="utf-8-sig") as file:

@@ -9,9 +9,84 @@ const vignette=document.querySelector('.vignette');
 const grain=document.querySelector('.grain');
 const noise=document.querySelector('#film-grain feTurbulence');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const soundPlan=JSON.parse(document.querySelector('#soundtrack-plan').textContent);
+const soundToggle=document.querySelector('#sound-toggle');
+const soundLabel=soundToggle.querySelector('.sound-label');
+const soundBuffers=new Map();
+let audioContext=null,soundOn=false,desiredCue=null,playingSound=null,soundSerial=0;
 let active=-1,scheduled=false;
 const clamp=x=>Math.max(0,Math.min(1,x));
 const pulse=(p,start,peak,end)=>p<=start||p>=end?0:p<peak?(p-start)/(peak-start):(end-p)/(end-peak);
+
+function cueFor(beat){
+ if(!beat||beat.dataset.kind==='credits')return null;
+ const sequence=soundPlan[beat.dataset.film]||[];
+ const time=Number(beat.dataset.time);
+ let cue=null;
+ for(const entry of sequence){if(entry.at<=time)cue=entry.cue;else break}
+ return cue;
+}
+function soundBuffer(cue){
+ if(!soundBuffers.has(cue)){
+  const audio=document.getElementById(`sound-${cue}`);
+  const promise=fetch(audio.src).then(response=>response.arrayBuffer()).then(data=>audioContext.decodeAudioData(data));
+  soundBuffers.set(cue,promise);
+ }
+ return soundBuffers.get(cue);
+}
+function setSoundCue(cue){
+ if(!soundOn)cue=null;
+ if(cue===desiredCue)return;
+ desiredCue=cue;
+ const serial=++soundSerial;
+ if(playingSound){
+  const {source,gain}=playingSound;
+  const now=audioContext.currentTime;
+  gain.gain.cancelScheduledValues(now);
+  gain.gain.setValueAtTime(gain.gain.value,now);
+  gain.gain.linearRampToValueAtTime(0,now+1.25);
+  source.stop(now+1.3);
+  playingSound=null;
+ }
+ if(!cue||!audioContext)return;
+ soundBuffer(cue).then(buffer=>{
+  if(serial!==soundSerial||!soundOn)return;
+  const source=audioContext.createBufferSource();
+  const gain=audioContext.createGain();
+  source.buffer=buffer;
+  source.loop=true;
+  gain.gain.setValueAtTime(0,audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(.34,audioContext.currentTime+1.25);
+  source.connect(gain).connect(audioContext.destination);
+  source.start();
+  playingSound={source,gain};
+ }).catch(()=>{
+  if(serial!==soundSerial)return;
+  soundOn=false;desiredCue=null;
+  soundToggle.setAttribute('aria-pressed','false');
+  soundToggle.setAttribute('aria-label','Turn on the film soundtrack');
+  soundLabel.textContent='Sound on';
+ });
+}
+soundToggle.addEventListener('click',async()=>{
+ if(soundOn){
+  soundOn=false;
+  soundToggle.setAttribute('aria-pressed','false');
+  soundToggle.setAttribute('aria-label','Turn on the film soundtrack');
+  soundLabel.textContent='Sound on';
+  setSoundCue(null);
+  return;
+ }
+ const Context=window.AudioContext||window.webkitAudioContext;
+ if(!Context)return;
+ audioContext=audioContext||new Context();
+ await audioContext.resume();
+ soundOn=true;
+ soundToggle.setAttribute('aria-pressed','true');
+ soundToggle.setAttribute('aria-label','Turn off the film soundtrack');
+ soundLabel.textContent='Sound off';
+ setSoundCue(cueFor(beats[active]));
+});
 
 function render(){
  const u=Math.max(0,scrollY/innerHeight);
@@ -21,6 +96,7 @@ function render(){
  if(index!==active){
   if(active>=0){beats[active].classList.remove('visible');beats[active].style.opacity=0}
   beat.classList.add('visible');active=index;
+  if(soundOn)setSoundCue(cueFor(beat));
   if(!reduced)noise.setAttribute('seed',String(5+index%17));
  }
 

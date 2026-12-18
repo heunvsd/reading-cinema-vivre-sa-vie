@@ -38,6 +38,10 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
 .caption{position:absolute;bottom:6.5vh;left:5vw;right:5vw;margin:0;text-align:center;color:#dedbd6;font:400 clamp(13px,1.08vw,18px)/1.5 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;font-style:oblique 10deg;text-shadow:0 1px 9px #000;word-break:keep-all;will-change:opacity}
 .direct-beat .caption{left:50%;right:auto;bottom:4vh;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:2px 5px;color:#fff;background:#030405cf}
 .hint{position:absolute;bottom:2.2vh;left:0;right:0;text-align:center;color:#d6d3cf;font:400 13px/1.4 'Source Sans Pro',Arial,sans-serif;letter-spacing:0;animation:read-blink 1.35s steps(1,end) infinite}
+.sound-toggle{position:fixed;z-index:30;right:24px;bottom:20px;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #ddd8cc66;border-radius:2px;background:#030405b8;color:#d8d4ce;font:400 12px/1.2 'Source Sans Pro',Arial,sans-serif;letter-spacing:0;cursor:pointer;backdrop-filter:blur(6px)}
+.sound-toggle:hover,.sound-toggle[aria-pressed="true"]{border-color:#eee8dd;color:#fff}
+.sound-toggle:focus-visible{outline:2px solid #eee8dd;outline-offset:3px}
+.sound-icon{font:400 15px/1 Georgia,serif}
 @keyframes read-blink{0%,49%{opacity:1}50%,100%{opacity:.16}}
 .exposure,.blackout,.light-leak,.vignette,.grain{position:fixed;inset:0;pointer-events:none;opacity:0}
 .exposure{z-index:20;background:#fff}
@@ -67,6 +71,7 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
  .credit-film h3{font-size:21px}
  .credit-chapter h3{font-size:18px}
  .credit-line{font-size:11px;line-height:1.6}
+ .sound-toggle{right:14px;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.exposure,.blackout,.light-leak,.vignette,.grain{display:none}.hint{animation:none}}
 @font-face{font-family:'DX Myeongjo Local';src:local('DX명조'),local('DXmuStd'),local('DXMyeongjo');font-weight:400;font-style:normal;font-display:swap}
