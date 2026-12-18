@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parent
 EVENTS = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 CHAPTER10 = json.loads((ROOT / "chapter10.json").read_text(encoding="utf-8"))
 CREDITS_EN = json.loads((ROOT / "credits_en.json").read_text(encoding="utf-8"))
-STYLE = (ROOT / "style.css").read_text(encoding="utf-8")
+FONT_ASSET = "assets/fonts/source-sans-pro-latin-400-normal.woff2"
+STYLE = (ROOT / "style.css").read_text(encoding="utf-8").replace(
+    FONT_ASSET,
+    "data:font/woff2;base64," + b64encode((ROOT / FONT_ASSET).read_bytes()).decode("ascii"),
+)
 SCRIPT = (ROOT / "player.js").read_text(encoding="utf-8")
 
 
@@ -27,10 +31,6 @@ def lines(value):
 
 def stagger_lines(value):
     return "".join(f'<span class="line">{escape(part)}</span>' for part in value.split("\n"))
-
-
-def essay_words(value):
-    return " ".join(f'<span class="essay-word">{escape(word)}</span>' for word in value.split())
 
 
 def mixed(value):
@@ -72,11 +72,6 @@ def beat(event, index):
         return f'''<section class="beat text-beat" {attrs} aria-label="{chapter}장, 영화 속 문자">
           <div class="copy"><p class="original" lang="fr" aria-label="{escape(event['original'].replace(chr(10), ' '), quote=True)}">{stagger_lines(display_original)}</p></div>
           <p class="translation" lang="ko">{stagger_lines(event['ko'])}</p>
-        </section>'''
-    if kind == "essay":
-        paragraphs = "".join(f'<p class="essay-paragraph" lang="ko" aria-label="{escape(part, quote=True)}">{essay_words(part)}</p>' for part in event["body"].split("\n\n"))
-        return f'''<section class="beat essay-beat" {attrs} aria-label="{chapter}장 읽는 메모">
-          <div class="essay-copy"><h2 lang="en">{escape(event['title'])}</h2>{paragraphs}</div>
         </section>'''
     if kind == "credits":
         return f'''<section class="beat credits-beat" {attrs} aria-label="장별 화면 속 문자 크레딧">

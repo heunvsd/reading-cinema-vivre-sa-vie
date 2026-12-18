@@ -33,8 +33,7 @@ function render(){
   const roll=beat.querySelector('.credits-roll');
   const distance=innerHeight+roll.offsetHeight;
   roll.style.transform=`translate3d(0,${((1-p)*distance-roll.offsetHeight).toFixed(2)}px,0)`;
- }else if(kind==='text'||kind==='essay'){
-  if(kind==='text'){
+ }else if(kind==='text'){
    beat.querySelectorAll('.original .line').forEach((line,i)=>{
     const value=reduced?1:clamp((p-(.12+i*.045))/.13);
     line.style.opacity=value;
@@ -46,22 +45,6 @@ function render(){
     line.style.transform=reduced?'none':`translateY(${((1-value)*9).toFixed(2)}px)`;
    });
    beat.querySelector('.copy').style.transform=reduced?'none':`translateY(${((1-p)*8).toFixed(2)}px)`;
-  }else{
-   const copy=beat.querySelector('.essay-copy');
-   const title=copy.querySelector('h2');
-   title.style.opacity=reduced?1:clamp((p-.08)/.13);
-   copy.style.transform=reduced?'none':`translate3d(0,${(((.5-p)*innerHeight*.14)).toFixed(2)}px,0)`;
-   const words=beat.querySelectorAll('.essay-word');
-   words.forEach((word,i)=>{
-    const progress=reduced?1:clamp((p-.1-i/words.length*.55)/.2);
-    const drift=1-progress;
-    const x=((i*37)%17-8)*2.5*drift;
-    const y=((i*19)%13-6)*1.9*drift;
-    const angle=((i*23)%11-5)*.6*drift;
-    word.style.opacity=reduced?1:(.3+.7*progress).toFixed(3);
-    word.style.transform=reduced?'none':`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${angle.toFixed(2)}deg) scale(${(1+.055*drift).toFixed(3)})`;
-   });
-  }
  }else{
   const win=beat.querySelector('.image-window');
   const img=win.querySelector('img');
