@@ -1,0 +1,82 @@
+const beats=[...document.querySelectorAll('.beat')];
+const durations=beats.map(beat=>Number(beat.dataset.duration));
+const starts=[];let total=0;for(const d of durations){starts.push(total);total+=d}
+const runway=document.querySelector('.runway');
+const exposure=document.querySelector('.exposure');
+const frameEcho=document.querySelector('.frame-echo');
+const vignette=document.querySelector('.vignette');
+const grain=document.querySelector('.grain');
+const noise=document.querySelector('#film-grain feTurbulence');
+const progress=document.querySelector('.progress');
+const chapter=document.querySelector('#chapter');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=-1,scheduled=false;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const pulse=(p,start,peak,end)=>p<=start||p>=end?0:p<peak?(p-start)/(peak-start):(end-p)/(end-peak);
+
+function render(){
+ const u=Math.max(0,scrollY/innerHeight);
+ let index=beats.length-1;
+ for(let i=0;i<beats.length;i++){if(u<starts[i]+durations[i]){index=i;break}}
+ const beat=beats[index];
+ if(index!==active){
+  if(active>=0){beats[active].classList.remove('visible');beats[active].style.opacity=0}
+  beat.classList.add('visible');active=index;
+  chapter.textContent=String(beat.dataset.chapter).padStart(2,'0');
+  if(!reduced)noise.setAttribute('seed',String(5+index%17));
+ }
+
+ const p=clamp((u-starts[index])/durations[index]);
+ const kind=beat.dataset.kind;
+ const enter=index===0?1:clamp(p/.16),leave=clamp((1-p)/.17);
+ beat.style.opacity=reduced||kind==='photo'?1:Math.min(enter,leave);
+
+ if(kind==='text'){
+  const frame=beat.querySelector('.ornate');
+  frame.style.transform=reduced?'none':`scale(${(.95+.08*p).toFixed(4)})`;
+  frame.style.opacity=reduced?1:clamp(p/.15);
+  beat.querySelector('.original').style.opacity=reduced?1:clamp((p-.06)/.16);
+  beat.querySelector('.translation').style.opacity=reduced?1:clamp((p-.2)/.18);
+  beat.querySelector('.copy').style.transform=reduced?'none':`translateY(${((1-p)*10).toFixed(2)}px)`;
+ }else{
+  const win=beat.querySelector('.image-window');
+  const img=win.querySelector('img');
+  const reveal=beat.dataset.reveal==='true';
+  const zoom=kind==='card' ? 1+.07*p : reveal ? .58+.68*p : kind==='photo'&&beat.dataset.transition==='cut' ? .98+.14*p : 1+.2*p;
+  const drift=kind==='photo'&&!reveal&&!reduced?(p-.5)*12*(index%2?1:-1):0;
+  win.style.transform=reduced?'none':`translate3d(${drift.toFixed(2)}px,0,0) scale(${zoom.toFixed(4)})`;
+  const caption=beat.querySelector('.caption');
+  if(caption)caption.style.opacity=reduced?1:clamp((p-.16)/.18);
+
+  if(kind==='photo'){
+   const transition=beat.dataset.transition||'cut';
+   const opening=clamp(p/.34);
+   const gap=(44*(1-opening)).toFixed(2);
+   win.style.clipPath=!reduced&&transition==='gate'?`inset(${gap}% 0 ${gap}% 0)`:
+    !reduced&&transition==='iris'?`circle(${(2+84*opening).toFixed(2)}% at 50% 50%)`:'none';
+   const glare=reduced||transition==='cut'?0:pulse(p,0,.065,.28);
+   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76}[transition]||0)).toFixed(3);
+   const recovery=clamp(p/.32);
+   img.style.filter=reduced||transition==='cut'?'none':`brightness(${(2.1-1.1*recovery).toFixed(3)}) contrast(${(.56+.44*recovery).toFixed(3)})`;
+   frameEcho.style.opacity=reduced||transition!=='frame'?0:(clamp((p-.06)/.09)*(1-clamp((p-.17)/.3))*.72).toFixed(3);
+   frameEcho.style.transform=reduced?'none':`scale(${(.96+.06*p).toFixed(4)})`;
+   vignette.style.opacity=reduced?0:(.12+.4*clamp((p-.17)/.48)).toFixed(3);
+   grain.style.opacity=reduced?0:(transition==='cut'?.085:.055).toFixed(3);
+  }else{
+   win.style.clipPath='none';
+   img.style.filter='none';
+  }
+ }
+ if(kind!=='photo'){
+  exposure.style.opacity=0;
+  frameEcho.style.opacity=0;
+  vignette.style.opacity=0;
+  grain.style.opacity=reduced?0:kind==='card'?.035:.02;
+ }
+ progress.style.transform=`scaleX(${clamp(u/total)})`;
+ scheduled=false;
+}
+function size(){runway.style.height=Math.ceil((total+1)*innerHeight)+'px';render()}
+addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(render)}},{passive:true});
+addEventListener('resize',size);
+size();
