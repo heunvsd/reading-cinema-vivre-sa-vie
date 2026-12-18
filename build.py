@@ -10,6 +10,7 @@ import re
 ROOT = Path(__file__).resolve().parent
 EVENTS = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 CHAPTER10 = json.loads((ROOT / "chapter10.json").read_text(encoding="utf-8"))
+CREDITS_EN = json.loads((ROOT / "credits_en.json").read_text(encoding="utf-8"))
 STYLE = (ROOT / "style.css").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "player.js").read_text(encoding="utf-8")
 
@@ -33,20 +34,29 @@ def essay_words(value):
 
 
 def mixed(value):
-    return "".join(f'<span class="credit-latin">{escape(part)}</span>' if re.fullmatch(r'[A-Za-z0-9À-ÿŒœ]+', part) else escape(part)
-                   for part in re.split(r'([A-Za-z0-9À-ÿŒœ]+)', value))
+    return "".join(f'<span class="credit-number">{part}</span>' if part.isdecimal() else escape(part)
+                   for part in re.split(r'(\d+)', value))
+
+
+def credit_line(value):
+    if " · " in value:
+        first, rest = value.split(" · ", 1)
+        return f'<span class="credit-term">{mixed(first)}</span><span class="credit-detail"> | {mixed(rest)}</span>'
+    return mixed(value)
 
 
 def chapter_roll():
+    found_times = {str(event["time"]) for event in EVENTS if event.get("original")}
+    assert found_times == set(CREDITS_EN), "English credit translations must match film text findings"
     chapters = []
     for chapter in range(1, 13):
         found = [event for event in EVENTS if event.get("chapter") == chapter and event.get("original")]
         if not found:
             continue
-        lines_html = "".join(f'<p class="credit-line" lang="ko">{mixed(line)}</p>'
-                             for event in found for line in event["ko"].split("\n"))
-        chapters.append(f'<section class="credit-chapter" aria-label="{chapter}장">'
-                        f'<h3><span class="credit-latin">{chapter:02}</span>장</h3>{lines_html}</section>')
+        lines_html = "".join(f'<p class="credit-line" lang="en">{credit_line(line)}</p>'
+                             for event in found for line in CREDITS_EN[str(event["time"])].split("\n"))
+        chapters.append(f'<section class="credit-chapter" aria-label="Chapter {chapter}">'
+                        f'<h3>Chapter <span class="credit-number">{chapter:02}</span></h3>{lines_html}</section>')
     return "".join(chapters)
 
 
@@ -66,11 +76,11 @@ def beat(event, index):
     if kind == "essay":
         paragraphs = "".join(f'<p class="essay-paragraph" lang="ko" aria-label="{escape(part, quote=True)}">{essay_words(part)}</p>' for part in event["body"].split("\n\n"))
         return f'''<section class="beat essay-beat" {attrs} aria-label="{chapter}장 읽는 메모">
-          <div class="essay-copy"><p class="essay-label">Reading note</p><h2 lang="ko">{escape(event['title'])}</h2>{paragraphs}</div>
+          <div class="essay-copy"><h2 lang="en">{escape(event['title'])}</h2>{paragraphs}</div>
         </section>'''
     if kind == "credits":
         return f'''<section class="beat credits-beat" {attrs} aria-label="장별 화면 속 문자 크레딧">
-          <div class="credits-roll"><h2 lang="ko">화면에 남은 문자</h2>{chapter_roll()}</div>
+          <div class="credits-roll"><h2 lang="en">Words on Screen</h2>{chapter_roll()}</div>
         </section>'''
     asset = event["asset"]
     alt = f"{chapter}장 {time}초 영화 원본 화면"

@@ -48,10 +48,8 @@ function render(){
    beat.querySelector('.copy').style.transform=reduced?'none':`translateY(${((1-p)*8).toFixed(2)}px)`;
   }else{
    const copy=beat.querySelector('.essay-copy');
-   const label=beat.querySelector('.essay-label');
    const title=copy.querySelector('h2');
-   label.style.opacity=reduced?1:clamp((p-.06)/.12);
-   title.style.opacity=reduced?1:clamp((p-.12)/.13);
+   title.style.opacity=reduced?1:clamp((p-.08)/.13);
    copy.style.transform=reduced?'none':`translate3d(0,${(((.5-p)*innerHeight*.14)).toFixed(2)}px,0)`;
    const words=beat.querySelectorAll('.essay-word');
    words.forEach((word,i)=>{

@@ -12,8 +12,7 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
 .original{margin:0;font:400 clamp(20px,1.7vw,32px)/1.35 Georgia,'Times New Roman',serif;letter-spacing:-.018em;text-wrap:balance}
 .translation{position:absolute;bottom:6.5vh;left:5vw;right:5vw;margin:0;text-align:center;color:#d8d4ce;font:400 clamp(15px,1.18vw,20px)/1.48 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;font-style:oblique 10deg;letter-spacing:-.025em;word-break:keep-all}
 .line{display:block;will-change:opacity,transform}
-.essay-label{margin:0 0 1.35em;color:#b2a263;font:italic 400 clamp(13px,1vw,16px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:.02em}
-.essay-copy h2{margin:0 0 1.15em;padding-bottom:.5em;border-bottom:1px solid #ded9cb66;font:400 clamp(22px,1.9vw,32px)/1.3 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif}
+.essay-copy h2{margin:0 0 1.25em;font:400 clamp(23px,1.9vw,32px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.1em}
 .essay-paragraph{margin:0 0 .85em;color:#e6e2dc;font:400 clamp(17px,1.36vw,23px)/1.58 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;letter-spacing:-.025em;word-break:keep-all;will-change:opacity,transform}
 .essay-word{display:inline-block;transform-origin:center;will-change:transform,opacity}
 .image-beat{align-items:center;justify-content:center}
@@ -22,7 +21,7 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
 .photo-beat[data-framing="pillarbox"] .image-window img{transform:scale(1.33)}
 .card-beat .image-window img,.direct-beat .image-window img{object-fit:contain}
 .caption{position:absolute;bottom:6.5vh;left:5vw;right:5vw;margin:0;text-align:center;color:#dedbd6;font:400 clamp(13px,1.08vw,18px)/1.5 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;font-style:oblique 10deg;text-shadow:0 1px 9px #000;word-break:keep-all;will-change:opacity}
-.direct-beat .caption{color:#fff;background:#030405cf;width:max-content;max-width:85vw;margin-inline:auto;padding:5px 15px;bottom:4vh}
+.direct-beat .caption{left:50%;right:auto;bottom:4vh;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:2px 5px;color:#fff;background:#030405cf}
 .hint{position:absolute;bottom:2.2vh;left:0;right:0;text-align:center;color:#b9b6b1;font:11px/1.4 Georgia,'Times New Roman',serif;letter-spacing:.04em}
 .exposure,.vignette,.grain{position:fixed;inset:0;pointer-events:none;opacity:0}
 .exposure{z-index:20;background:#fff}
@@ -30,24 +29,24 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
 .grain{z-index:8;width:100%;height:100%;mix-blend-mode:soft-light;will-change:opacity}
 .credits-beat{align-items:flex-start;justify-content:center;background:#030405}
 .credits-roll{position:absolute;top:0;width:min(92vw,1320px);text-align:center;will-change:transform}
-.credits-roll h2{margin:0 0 2.6em;font:400 clamp(27px,2.5vw,40px)/1.3 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif}
+.credits-roll h2{margin:0 0 2.6em;font:400 clamp(25px,2.1vw,34px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.1em}
 .credit-chapter{margin:0 0 clamp(54px,9vh,110px)}
-.credit-chapter h3{margin:0 0 1.3em;color:#eee8dd;font:400 clamp(21px,1.65vw,29px)/1.35 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif}
-.credit-line{margin:0;color:#d6dedc;font:400 clamp(15px,1.13vw,19px)/1.55 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;letter-spacing:-.015em;word-break:keep-all}
-.credit-latin{color:#33b8b7;font-family:Georgia,'Times New Roman',serif;font-size:.76em;letter-spacing:.025em}
+.credit-chapter h3{margin:0 0 1.3em;color:#eee8dd;font:400 clamp(18px,1.35vw,24px)/1.35 Georgia,'Times New Roman',serif;letter-spacing:-.1em}
+.credit-line{margin:0;color:#d6dedc;font:400 clamp(12px,.9vw,16px)/1.55 Georgia,'Times New Roman',serif;letter-spacing:-.1em;word-break:keep-all}
+.credit-term,.credit-number{color:inherit}
+.credit-number{font-size:.84em}
 @media(max-width:700px){
  .copy{width:82vw}
  .essay-copy{width:84vw}
  .original{font-size:clamp(16px,4.3vw,22px);line-height:1.3}
  .translation{font-size:clamp(12px,3.1vw,16px);line-height:1.42}
- .essay-label{font-size:12px;margin-bottom:.9em}
- .essay-copy h2{font-size:20px;margin-bottom:.75em}
+ .essay-copy h2{font-size:21px;margin-bottom:1em}
  .essay-paragraph{font-size:clamp(14px,3.75vw,17px);line-height:1.5}
  .caption{font-size:12px}
  .credits-roll{width:88vw}
- .credits-roll h2{font-size:26px}
- .credit-chapter h3{font-size:21px}
- .credit-line{font-size:14px;line-height:1.6}
+ .credits-roll h2{font-size:24px}
+ .credit-chapter h3{font-size:18px}
+ .credit-line{font-size:11px;line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){.exposure,.vignette,.grain{display:none}}
 @font-face{font-family:'DX Myeongjo Local';src:local('DX명조'),local('DXmuStd'),local('DXMyeongjo');font-weight:400;font-style:normal;font-display:swap}
