@@ -3,6 +3,13 @@
 2,584,00:09:44,card,LE MAGASIN DE DISQUES-DEUX MILLE FRANCS - NANA VIT SA VIE,음반 가게 · 2천 프랑 · 나나는 자기 삶을 산다,assets/film/card_584.png,2장 제목 카드. 생계와 제목의 문장이 한 화면에 놓인다.
 3,795,00:13:15,card,LA CONCIERGE - PAUL - LA PASSION DE JEANNE D'ARC - UN JOURNALISTE,관리인 · 폴 · 잔 다르크의 수난 · 한 기자,assets/film/card_795.png,3장 제목 카드가 영화 속 영화의 등장을 예고한다.
 3,950,00:15:50,direct,Quelle mort ?,어떤 죽음?,assets/film/joan_02.png,나나가 극장에서 보는 영화 속 영화의 독립된 문자 화면. 대사 자막 오버레이가 아니다.
+3,975,00:16:15,direct,"Dis-moi comment peux-tu toujours
+croire que tu es envoyée par Dieu ?","말해 봐, 어떻게 아직도 네가
+신의 보내심을 받았다고 믿을 수 있니?",assets/film/joan_975.png,극중 영화가 흰 바탕에 문장을 직접 보여주는 독립된 문자 화면. 인물 위에 얹힌 자막이 아니다.
+3,985,00:16:25,direct,"Dieu sait où il nous mène,
+nous ne comprenons la route
+qu'au terme de notre chemin !","신은 우리를 어디로 이끄는지 아신다.
+우리는 여정의 끝에서야 그 길을 이해한다!",assets/film/joan_985.png,이어지는 극중 영화의 독립된 문자 화면. 신앙과 길의 이미지를 문장으로 제시한다.
 3,1000,00:16:40,direct,"Oui, je suis son enfant !","그래요, 저는 그분의 자식입니다!",assets/film/joan_07.png,영화 속 영화가 문자만 직접 보여주는 화면. 자막 오버레이와 구분해 원본 프레임으로 제시한다.
 4,1267,00:21:07,card,LA POLICE - INTERROGATOIRE DE NANA,경찰 · 나나의 심문,assets/film/card_1267.png,4장 제목 카드가 장면을 문서처럼 분류한다.
 5,1442,00:24:02,card,LES BOULEVARDS EXTÉRIEURS - LE PREMIER HOMME - LA CHAMBRE,외곽 대로 · 첫 남자 · 방,assets/film/card_1442.png,5장 제목 카드. 장소와 사건을 짧은 명사구로 잇는다.
@@ -18,6 +25,11 @@ DE 14 H À 24 H","마이요 팔라스 극장
 7,2300,00:38:20,text,"Paris, le 30 mars.
 Chère Madame,","파리, 3월 30일.
 친애하는 부인께,",assets/film/scene_2300.png,7장 표제의 ‘편지’가 실제 종이 위에 나타난다. 뒷부분은 쓰는 중이고 일부가 가려져 있어 전사하지 않았다.
+7,2366,00:39:26,text,"Je serai heureuse d'avoir
+une place chez vous.
+J'ai 22 ans.","그곳에서 일할 자리를 얻으면 기쁘겠습니다.
+저는 22살입니다.",assets/film/scene_2366.jpg,나나가 쓰는 편지에 자신의 소망과 나이가 나타난다. 화면에서 읽히는 세 줄만 전사했다.
+7,2457,00:40:57,text,Je suis jolie.,저는 예쁩니다.,assets/film/scene_2457.jpg,편지의 자기소개 중 명확히 읽히는 짧은 문장. 뒤의 가려진 문장은 전사하지 않았다.
 8,2779,00:46:19,card,LES APRÈS-MIDI - L'ARGENT - LES LAVABOS - LE PLAISIR - LES HÔTELS,오후들 · 돈 · 세면대 · 쾌락 · 호텔들,assets/film/card_2779.png,8장 제목 카드. 병렬로 나열된 단어가 장의 리듬을 만든다.
 9,3021,00:50:21,card,UN JEUNE HOMME - LUIGI - NANA SE DEMANDE SI ELLE EST HEUREUSE,한 청년 · 루이지 · 나나는 자신이 행복한지 묻는다,assets/film/card_3021.png,9장 제목 카드. ‘행복’이라는 물음을 처음 문자로 전면에 세운다.
 10,3458,00:57:38,card,LE TROTTOIR - UN TYPE - LE BONHEUR N'EST PAS GAI,인도 · 한 남자 · 행복은 즐겁지 않다,assets/film/card_3458.png,기존 프로토타입의 시작 화면이던 10장 제목 카드. 9장의 행복 질문을 이어받는다.
@@ -31,3 +43,4 @@ UN EMBOBINEUR","잔꾀를 부리는 사람
 12,4500,01:15:00,text,"EDGAR POE
 ŒUVRES COMPLÈTES","에드거 앨런 포
 전집",assets/film/scene_4500.png,청년이 읽는 책 표지. 장 제목의 ‘타원형 초상화’와 실제 소품을 연결한다. 작은 글씨는 전사하지 않았다.
+12,4926,01:22:06,text,RESTAURANT DES STUDIOS,스튜디오 레스토랑,assets/film/scene_4926.jpg,마지막 거리 장면에서 인물들 바로 뒤 건물 정면에 크게 쓰인 글. 장소를 밝히면서 화면의 사건과 함께 남는다.

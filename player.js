@@ -9,6 +9,7 @@ const grain=document.querySelector('.grain');
 const noise=document.querySelector('#film-grain feTurbulence');
 const progress=document.querySelector('.progress');
 const chapter=document.querySelector('#chapter');
+const filmTime=document.querySelector('#film-time');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let active=-1,scheduled=false;
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -23,6 +24,8 @@ function render(){
   if(active>=0){beats[active].classList.remove('visible');beats[active].style.opacity=0}
   beat.classList.add('visible');active=index;
   chapter.textContent=String(beat.dataset.chapter).padStart(2,'0');
+  const seconds=Math.floor(Number(beat.dataset.time)||0);
+  filmTime.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
   if(!reduced)noise.setAttribute('seed',String(5+index%17));
  }
 
@@ -30,13 +33,24 @@ function render(){
  const kind=beat.dataset.kind;
  const enter=index===0?1:clamp(p/.16),leave=clamp((1-p)/.17);
  beat.style.opacity=reduced||kind==='photo'?1:Math.min(enter,leave);
+ if(kind==='photo'&&index===beats.length-1&&!reduced)beat.style.opacity=clamp((1-p)/.24);
 
  if(kind==='text'){
   const frame=beat.querySelector('.ornate');
   frame.style.transform=reduced?'none':`scale(${(.95+.08*p).toFixed(4)})`;
   frame.style.opacity=reduced?1:clamp(p/.15);
-  beat.querySelector('.original').style.opacity=reduced?1:clamp((p-.06)/.16);
-  beat.querySelector('.translation').style.opacity=reduced?1:clamp((p-.2)/.18);
+  beat.querySelectorAll('.original .line').forEach((line,i)=>{
+   const value=reduced?1:clamp((p-(.08+i*.055))/.12);
+   line.style.opacity=value;
+   line.style.transform=reduced?'none':`translateY(${((1-value)*13).toFixed(2)}px)`;
+  });
+  beat.querySelectorAll('.translation .line').forEach((line,i)=>{
+   const value=reduced?1:clamp((p-(.28+i*.055))/.12);
+   line.style.opacity=value;
+   line.style.transform=reduced?'none':`translateY(${((1-value)*10).toFixed(2)}px)`;
+  });
+  const note=beat.querySelector('.context-note');
+  if(note){const value=reduced?1:clamp((p-.54)/.13);note.style.opacity=value;note.style.transform=reduced?'none':`translateY(${((1-value)*9).toFixed(2)}px)`}
   beat.querySelector('.copy').style.transform=reduced?'none':`translateY(${((1-p)*10).toFixed(2)}px)`;
  }else{
   const win=beat.querySelector('.image-window');
@@ -53,11 +67,15 @@ function render(){
    const opening=clamp(p/.34);
    const gap=(44*(1-opening)).toFixed(2);
    win.style.clipPath=!reduced&&transition==='gate'?`inset(${gap}% 0 ${gap}% 0)`:
+    !reduced&&transition==='split'?`inset(0 ${(48*(1-opening)).toFixed(2)}% 0 ${(48*(1-opening)).toFixed(2)}%)`:
     !reduced&&transition==='iris'?`circle(${(2+84*opening).toFixed(2)}% at 50% 50%)`:'none';
    const glare=reduced||transition==='cut'?0:pulse(p,0,.065,.28);
-   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76}[transition]||0)).toFixed(3);
+   exposure.style.opacity=(glare*({exposure:.9,gate:.48,iris:.7,frame:.76,split:.55,negative:.38}[transition]||0)).toFixed(3);
    const recovery=clamp(p/.32);
-   img.style.filter=reduced||transition==='cut'?'none':`brightness(${(2.1-1.1*recovery).toFixed(3)}) contrast(${(.56+.44*recovery).toFixed(3)})`;
+   img.style.filter=reduced||transition==='cut'?'none':
+    transition==='focus'?`blur(${(8*(1-recovery)).toFixed(2)}px) brightness(${(1.35-.35*recovery).toFixed(3)})`:
+    transition==='negative'?`invert(${(1-recovery).toFixed(3)}) contrast(${(.7+.3*recovery).toFixed(3)})`:
+    `brightness(${(2.1-1.1*recovery).toFixed(3)}) contrast(${(.56+.44*recovery).toFixed(3)})`;
    frameEcho.style.opacity=reduced||transition!=='frame'?0:(clamp((p-.06)/.09)*(1-clamp((p-.17)/.3))*.72).toFixed(3);
    frameEcho.style.transform=reduced?'none':`scale(${(.96+.06*p).toFixed(4)})`;
    vignette.style.opacity=reduced?0:(.12+.4*clamp((p-.17)/.48)).toFixed(3);

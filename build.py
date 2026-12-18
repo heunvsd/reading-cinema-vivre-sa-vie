@@ -23,6 +23,10 @@ def lines(value):
     return "<br>".join(escape(part) for part in value.split("\n"))
 
 
+def stagger_lines(value):
+    return "".join(f'<span class="line">{escape(part)}</span>' for part in value.split("\n"))
+
+
 corner = '''<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 100V0H100 M8 100V8H100 M16 100V16H100 M24 100V24H100 M32 82V32H82"/><path d="M0 70H70V0 M8 78H78V8 M16 86H86V16 M24 94H94V24"/><path d="M0 35L35 0 M8 43L43 8 M16 51L51 16 M24 59L59 24"/></g></svg>'''
 corners = "".join(f'<span class="corner {name}">{corner}</span>' for name in ("tl", "tr", "br", "bl"))
 
@@ -35,10 +39,11 @@ def beat(event, index):
     attrs = (f'data-kind="{kind}" data-duration="{duration}" data-chapter="{chapter}" '
              f'data-time="{time}"')
     if kind == "text":
+        note = f'<p class="context-note" lang="ko">{escape(event["note"])}</p>' if event.get("note") else ""
         return f'''<section class="beat text-beat" {attrs} aria-label="{chapter}장, 영화 속 문자">
           <div class="ornate" aria-hidden="true">{corners}</div>
-          <div class="copy"><p class="original" lang="fr">{lines(event['original'])}</p>
-          <p class="translation" lang="ko">{lines(event['ko'])}</p></div>
+          <div class="copy"><p class="original" lang="fr">{stagger_lines(event['original'])}</p>
+          <p class="translation" lang="ko">{stagger_lines(event['ko'])}</p>{note}</div>
         </section>'''
     asset = event["asset"]
     alt = f"{chapter}장 {time}초 영화 원본 화면"
@@ -84,16 +89,20 @@ __STYLE__
 <div class="frame-echo" aria-hidden="true"><div class="ornate">__FRAME_CORNERS__</div></div>
 <div class="vignette" aria-hidden="true"></div>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="film-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" seed="5"/></filter><rect width="100%" height="100%" filter="url(#film-grain)"/></svg>
-<div class="chapter-indicator" aria-hidden="true"><span id="chapter">01</span> / 12</div><div class="progress" aria-hidden="true"></div>
+<div class="chapter-indicator" aria-hidden="true"><span id="chapter">01</span> / 12</div>
+<div class="site-label" aria-hidden="true">READING CINEMA · VIVRE SA VIE</div>
+<div class="film-time" aria-hidden="true" id="film-time">00:00:00</div>
+<div class="progress" aria-hidden="true"></div>
 <script>
 __SCRIPT__
 </script></body></html>'''
 
 output = ROOT / "index.html"
-output.write_text(html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", STYLE).replace("__SCRIPT__", SCRIPT).replace("__FRAME_CORNERS__", corners), encoding="utf-8")
+rendered = html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", STYLE).replace("__SCRIPT__", SCRIPT).replace("__FRAME_CORNERS__", corners)
+output.write_text("\n".join(line.rstrip() for line in rendered.splitlines()) + "\n", encoding="utf-8")
 
 with (ROOT / "findings.csv").open("w", newline="", encoding="utf-8-sig") as file:
-    writer = csv.writer(file)
+    writer = csv.writer(file, lineterminator="\n")
     writer.writerow(["chapter", "time_seconds", "timecode", "kind", "original", "korean", "capture", "reason"])
     for item in EVENTS:
         if item.get("original"):
