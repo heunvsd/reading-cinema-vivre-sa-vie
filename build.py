@@ -65,10 +65,11 @@ def beat(event, index):
         alt += ": " + event["original"].replace("\n", " / ")
     reveal = ' data-reveal="true"' if event.get("reveal") else ""
     transition = f' data-transition="{escape(event.get("transition", "cut"), quote=True)}"' if kind == "photo" else ""
+    framing = ' data-framing="pillarbox"' if kind == "photo" and asset.startswith("assets/film/") else ""
     caption = (f'<p class="caption" lang="ko">{lines(event["ko"])}</p>'
                if kind in ("card", "direct") else "")
-    hint = '<span class="hint">SCROLL TO READ ↓</span>' if index == 0 else ""
-    return f'''<section class="beat image-beat {kind}-beat" {attrs}{reveal}{transition} aria-label="{escape(alt, quote=True)}">
+    hint = '<span class="hint">Scroll to read ↓</span>' if index == 0 else ""
+    return f'''<section class="beat image-beat {kind}-beat" {attrs}{reveal}{transition}{framing} aria-label="{escape(alt, quote=True)}">
       <div class="image-window"><img src="{data_uri(asset)}" alt="{escape(alt, quote=True)}" decoding="async"></div>
       {caption}{hint}
     </section>'''

@@ -32,6 +32,7 @@ body{margin:0;background:#030405;color:#f4f0e9;-webkit-font-smoothing:antialiase
 .image-beat{align-items:center;justify-content:center}
 .image-window{position:relative;width:100vw;height:100vh;overflow:hidden;will-change:transform,clip-path}
 .image-window img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;will-change:filter}
+.photo-beat[data-framing="pillarbox"] .image-window img{transform:scale(1.33)}
 .card-beat .image-window img,.direct-beat .image-window img{object-fit:contain}
 .caption{position:absolute;bottom:6.5vh;left:5vw;right:5vw;margin:0;text-align:center;color:#dedbd6;font:400 clamp(15px,1.35vw,21px)/1.5 'DX Myeongjo Local','AppleMyungjo','Noto Serif CJK KR',serif;font-style:oblique 10deg;text-shadow:0 1px 9px #000;word-break:keep-all;will-change:opacity}
 .direct-beat .caption{color:#fff;background:#030405cf;width:max-content;max-width:85vw;margin-inline:auto;padding:5px 15px;bottom:4vh}
