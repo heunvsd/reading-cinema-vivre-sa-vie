@@ -11,6 +11,8 @@ EVENTS = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 CHAPTER10 = json.loads((ROOT / "chapter10.json").read_text(encoding="utf-8"))
 STYLE = (ROOT / "style.css").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "player.js").read_text(encoding="utf-8")
+FONT_PATH = "assets/fonts/Hebrew-Regular.ttf.woff"
+INLINE_STYLE = STYLE.replace(FONT_PATH, "data:font/woff;base64," + b64encode((ROOT / FONT_PATH).read_bytes()).decode("ascii"))
 
 
 def data_uri(asset):
@@ -98,7 +100,7 @@ __SCRIPT__
 </script></body></html>'''
 
 output = ROOT / "index.html"
-rendered = html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", STYLE).replace("__SCRIPT__", SCRIPT).replace("__FRAME_CORNERS__", corners)
+rendered = html.replace("__BEATS__", "\n".join(beat(item, i) for i, item in enumerate(timeline))).replace("__STYLE__", INLINE_STYLE).replace("__SCRIPT__", SCRIPT).replace("__FRAME_CORNERS__", corners)
 output.write_text("\n".join(line.rstrip() for line in rendered.splitlines()) + "\n", encoding="utf-8")
 
 with (ROOT / "findings.csv").open("w", newline="", encoding="utf-8-sig") as file:
