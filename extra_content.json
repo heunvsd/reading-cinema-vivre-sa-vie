@@ -23,6 +23,29 @@
   },
   {
     "film": "bande",
+    "kind": "text",
+    "chapter": 0,
+    "time": 720,
+    "duration": 1.35,
+    "asset": "assets/bande/0720.jpg",
+    "original": "Thomas Hardy\nShakespeare",
+    "ko": "토머스 하디\n셰익스피어",
+    "reason": "영어 수업 칠판에 쓴 작가 이름. 뒤이어 등장하는 햄릿을 비튼 쪽지와 연결된다."
+  },
+  {
+    "film": "bande",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 720,
+    "duration": 0.82,
+    "asset": "assets/bande/0720.jpg",
+    "transition": "split",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "bande",
     "kind": "photo",
     "chapter": 0,
     "time": 840,
@@ -73,7 +96,7 @@
     "duration": 0.55,
     "asset": "assets/bande/0890.jpg",
     "transition": "echo",
-    "ghostAsset": "assets/bande/0865.jpg",
+    "ghostAsset": "assets/bande/0890.jpg",
     "flash": "none"
   },
   {
@@ -120,6 +143,63 @@
     "flash": "none"
   },
   {
+    "film": "bande",
+    "kind": "text",
+    "chapter": 0,
+    "time": 2620,
+    "duration": 1.35,
+    "asset": "assets/bande/2620.jpg",
+    "original": "GARDEZ\nVOS YEUX\nD'ENFANT",
+    "ko": "아이의 눈을\n간직하세요",
+    "reason": "오딜이 거울 앞에 선 동안 잡지 문구가 얼굴 옆에 펼쳐져 있다."
+  },
+  {
+    "film": "bande",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 2620,
+    "duration": 0.82,
+    "asset": "assets/bande/2620.jpg",
+    "transition": "iris",
+    "flash": "single",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "bande",
+    "kind": "text",
+    "chapter": 0,
+    "time": 3145,
+    "duration": 1.35,
+    "asset": "assets/bande/3145.jpg",
+    "original": "NOUVELLE VAGUE",
+    "ko": "누벨바그",
+    "reason": "밤거리의 상점 이름을 영화가 정면에서 또렷하게 보여 준다. 영화가 속한 영화 운동의 이름이 장면에 겹친다."
+  },
+  {
+    "film": "bande",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 3145,
+    "duration": 0.82,
+    "asset": "assets/bande/3145.jpg",
+    "transition": "wipe",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "bande",
+    "kind": "direct",
+    "chapter": 0,
+    "time": 5725,
+    "duration": 1.05,
+    "asset": "assets/bande/5725.jpg",
+    "original": "FIN",
+    "ko": "끝",
+    "reason": "영화가 직접 띄우는 마지막 문자 카드."
+  },
+  {
     "film": "femme",
     "kind": "direct",
     "chapter": 0,
@@ -162,6 +242,52 @@
     "original": "ET BLANC",
     "ko": "그리고 흰색으로",
     "reason": "직전 EN NOIR 카드의 흰색 화면을 검정으로 뒤집으며 흑백의 짝을 완성한다."
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 630,
+    "duration": 1.35,
+    "asset": "assets/femme/0630.jpg",
+    "original": "LES DESIRS\nINTIMES",
+    "ko": "은밀한 욕망",
+    "reason": "화면 전체를 채우는 인쇄 문구가 영화의 사적인 관계를 광고의 언어로 바꾼다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 630,
+    "duration": 0.82,
+    "asset": "assets/femme/0630.jpg",
+    "transition": "slit",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 970,
+    "duration": 1.35,
+    "asset": "assets/femme/0970.jpg",
+    "original": "SCANDAL\nRUMEUR\nPRETEXTE",
+    "ko": "추문\n소문\n구실",
+    "reason": "광고의 단어 셋을 연달아 크게 보여 주며 여성에 대한 사회적 판단을 물건의 이름처럼 배열한다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 970,
+    "duration": 0.82,
+    "asset": "assets/femme/0970.jpg",
+    "transition": "triptych",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
   },
   {
     "film": "femme",
@@ -242,6 +368,97 @@
   },
   {
     "film": "femme",
+    "kind": "direct",
+    "chapter": 0,
+    "time": 1995,
+    "duration": 1.05,
+    "asset": "assets/femme/1995.jpg",
+    "original": "2\nLE PRÉSENT",
+    "ko": "2\n현재",
+    "reason": "영화가 직접 보여 주는 두 번째 장 제목 카드."
+  },
+  {
+    "film": "femme",
+    "kind": "direct",
+    "chapter": 0,
+    "time": 2205,
+    "duration": 1.05,
+    "asset": "assets/femme/2205.jpg",
+    "original": "3\nL’INTELLIGENCE",
+    "ko": "3\n지성",
+    "reason": "영화가 직접 보여 주는 세 번째 장 제목 카드."
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 2820,
+    "duration": 1.35,
+    "asset": "assets/femme/2820.jpg",
+    "original": "Franca a décidé de tuer.",
+    "ko": "프랑카는 죽이기로 결심했다.",
+    "reason": "카메라가 영화 평론의 인쇄면을 확대한다. 잘려 보이는 다른 문장은 옮기지 않았다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 2820,
+    "duration": 0.82,
+    "asset": "assets/femme/2820.jpg",
+    "transition": "gate",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 4215,
+    "duration": 1.35,
+    "asset": "assets/femme/4215.jpg",
+    "original": "JE SAIS, MAIS CE SOIR\nJ’AI BIEN ENVIE DE CROIRE\nAUX ILLUSIONS ET D’OUBLIER\nTOUS LES DETAILS\nDE CETTE SINISTRE AFFAIRE.",
+    "ko": "알아요. 하지만 오늘 밤은\n환상을 믿고\n이 끔찍한 일의 모든 세부를\n잊고 싶어요.",
+    "reason": "만화의 말풍선이 화면 전체를 차지하는 컷. 인쇄된 문장을 읽는 시간이 다음 컷으로 이어진다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 4215,
+    "duration": 0.82,
+    "asset": "assets/femme/4215.jpg",
+    "transition": "splice",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 4240,
+    "duration": 1.35,
+    "asset": "assets/femme/4240.jpg",
+    "original": "Portez\nle soutien-gorge\nEloquence",
+    "ko": "엘로캉스 브래지어를\n입으세요",
+    "reason": "몸을 규정하는 광고 문구만 보이는 컷을 골랐다. 인물의 노출은 포함하지 않았다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 4240,
+    "duration": 0.82,
+    "asset": "assets/femme/4240.jpg",
+    "transition": "focus",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
     "kind": "text",
     "chapter": 0,
     "time": 4320,
@@ -291,7 +508,123 @@
     "duration": 0.8,
     "asset": "assets/femme/4350.jpg",
     "transition": "dissolve",
-    "ghostAsset": "assets/femme/4340.jpg",
+    "ghostAsset": "assets/femme/4350.jpg",
     "flash": "none"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 4820,
+    "duration": 1.35,
+    "asset": "assets/femme/4820.jpg",
+    "original": "A. HITCHCOCK\nL’ÉNIGME D’EDWARDS",
+    "ko": "A. 히치콕\n에드워즈의 수수께끼",
+    "reason": "두 인물이 지나는 극장 입구에 다른 영화의 포스터가 보인다. 영화 속 영화의 문자다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 4820,
+    "duration": 0.82,
+    "asset": "assets/femme/4820.jpg",
+    "transition": "echo",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document",
+    "ghostAsset": "assets/femme/4820.jpg"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 4960,
+    "duration": 1.35,
+    "asset": "assets/femme/4960.jpg",
+    "original": "Pour vous\nMadame\nFor you\nMadam",
+    "ko": "당신을 위해, 부인",
+    "reason": "여성을 직접 부르는 상업 문구가 프랑스어와 영어로 나란히 인쇄되어 있다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 4960,
+    "duration": 0.82,
+    "asset": "assets/femme/4960.jpg",
+    "transition": "split",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 5025,
+    "duration": 1.35,
+    "asset": "assets/femme/5025.jpg",
+    "original": "aimez\nvotre mari",
+    "ko": "남편을 사랑하세요",
+    "reason": "광고 문장이 결혼한 여자라는 영화 제목을 명령문으로 되돌린다. 화면에서 읽히는 두 부분만 옮겼다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 5025,
+    "duration": 0.82,
+    "asset": "assets/femme/5025.jpg",
+    "transition": "whip",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document"
+  },
+  {
+    "film": "femme",
+    "kind": "direct",
+    "chapter": 0,
+    "time": 5175,
+    "duration": 1.05,
+    "asset": "assets/femme/5175.jpg",
+    "original": "7\nLE THÉÂTRE\nET\nL’AMOUR",
+    "ko": "7\n연극과 사랑",
+    "reason": "영화가 직접 보여 주는 일곱 번째 장 제목 카드."
+  },
+  {
+    "film": "femme",
+    "kind": "text",
+    "chapter": 0,
+    "time": 5590,
+    "duration": 1.35,
+    "asset": "assets/femme/5590.jpg",
+    "original": "RACINE\nBÉRÉNICE",
+    "ko": "라신\n베레니스",
+    "reason": "인물이 손에 들고 읽는 책의 표지가 얼굴과 함께 보인다."
+  },
+  {
+    "film": "femme",
+    "kind": "photo",
+    "chapter": 0,
+    "time": 5590,
+    "duration": 0.82,
+    "asset": "assets/femme/5590.jpg",
+    "transition": "dissolve",
+    "flash": "none",
+    "reveal": true,
+    "framing": "document",
+    "ghostAsset": "assets/femme/5590.jpg"
+  },
+  {
+    "film": "femme",
+    "kind": "direct",
+    "chapter": 0,
+    "time": 5720,
+    "duration": 1.05,
+    "asset": "assets/femme/5720.jpg",
+    "original": "FIN",
+    "ko": "끝",
+    "reason": "영화가 직접 띄우는 마지막 문자 카드."
   }
 ]

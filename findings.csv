@@ -67,6 +67,9 @@ Vivre sa vie,12,4500,01:15:00,text,"EDGAR POE
 Vivre sa vie,12,4926,01:22:06,text,RESTAURANT DES STUDIOS,스튜디오 레스토랑,assets/film/scene_4926.jpg,마지막 거리 장면에서 인물들 바로 뒤 건물 정면에 크게 쓰인 글. 장소를 밝히면서 화면의 사건과 함께 남는다.
 Vivre sa vie,12,5004,01:23:24,direct,FIN,끝,assets/film/filmtext_5004.jpg,극중 화면이 문자만 직접 보여주는 독립된 카드. 원본 프레임을 그대로 사용했다.
 Bande à part,0,45,00:00:45,direct,BANDE À PART,국외자들,assets/bande/0045.jpg,첫 타이틀이 인물의 얼굴 위에 겹쳐 쓰이며 영화의 제목을 직접 제시한다.
+Bande à part,0,720,00:12:00,text,"Thomas Hardy
+Shakespeare","토머스 하디
+셰익스피어",assets/bande/0720.jpg,영어 수업 칠판에 쓴 작가 이름. 뒤이어 등장하는 햄릿을 비튼 쪽지와 연결된다.
 Bande à part,0,875,00:14:35,text,"tou bi or
 not tou bi
 contre votre
@@ -77,11 +80,24 @@ it iz ze question?","존재할까, 말까
 Bande à part,0,915,00:15:15,text,"Vous avez l’air démodée
 avec cette coiffure.","그 머리 모양은
 유행에 뒤처져 보여요.",assets/bande/0915.jpg,교실에서 건넨 두 번째 쪽지. 오딜의 머리 모양을 직접 가리키는 문장이라 다음 얼굴 클로즈업의 읽는 방식이 달라진다.
+Bande à part,0,2620,00:43:40,text,"GARDEZ
+VOS YEUX
+D'ENFANT","아이의 눈을
+간직하세요",assets/bande/2620.jpg,오딜이 거울 앞에 선 동안 잡지 문구가 얼굴 옆에 펼쳐져 있다.
+Bande à part,0,3145,00:52:25,text,NOUVELLE VAGUE,누벨바그,assets/bande/3145.jpg,밤거리의 상점 이름을 영화가 정면에서 또렷하게 보여 준다. 영화가 속한 영화 운동의 이름이 장면에 겹친다.
+Bande à part,0,5725,01:35:25,direct,FIN,끝,assets/bande/5725.jpg,영화가 직접 띄우는 마지막 문자 카드.
 Une femme mariée,0,35,00:00:35,direct,UNE FEMME MARIÉE,결혼한 여자,assets/femme/0035.jpg,검은 화면 위에 제목이 원본 영화 타이포그래피로 직접 제시된다.
 Une femme mariée,0,45,00:00:45,direct,"FRAGMENTS D’UN FILM
 TOURNÉ EN 1964",1964년에 촬영한 영화의 단편들,assets/femme/0045.jpg,영화가 자신을 완결된 이야기 대신 단편의 묶음으로 선언하는 원본 타이틀 카드다.
 Une femme mariée,0,58,00:00:58,direct,EN NOIR,검정으로,assets/femme/0058.jpg,흰 화면에 검정 문자로 나타나는 카드. 다음 검은 카드와 함께 영화의 흑백 형식을 화면 자체의 대비로 선언한다.
 Une femme mariée,0,60,00:01:00,direct,ET BLANC,그리고 흰색으로,assets/femme/0060.jpg,직전 EN NOIR 카드의 흰색 화면을 검정으로 뒤집으며 흑백의 짝을 완성한다.
+Une femme mariée,0,630,00:10:30,text,"LES DESIRS
+INTIMES",은밀한 욕망,assets/femme/0630.jpg,화면 전체를 채우는 인쇄 문구가 영화의 사적인 관계를 광고의 언어로 바꾼다.
+Une femme mariée,0,970,00:16:10,text,"SCANDAL
+RUMEUR
+PRETEXTE","추문
+소문
+구실",assets/femme/0970.jpg,광고의 단어 셋을 연달아 크게 보여 주며 여성에 대한 사회적 판단을 물건의 이름처럼 배열한다.
 Une femme mariée,0,1080,00:18:00,text,"VIVRE MIEUX
 AVEC MARIE CLAIRE","마리 클레르와 함께
 더 나은 삶을",assets/femme/1080.jpg,주인공이 지나는 가판대 중앙의 광고 문구. 여성 잡지가 제안하는 삶의 표준을 장면 자체가 보여준다.
@@ -89,8 +105,45 @@ Une femme mariée,0,1081,00:18:01,text,"LA FEMME
 LE CRIME
 ET L’AMOUR","여자, 범죄
 그리고 사랑",assets/femme/1080.jpg,같은 가판대에 놓인 잡지 표지 문구. 영화 제목의 ‘여자’를 범죄와 사랑이라는 매체의 분류와 나란히 읽게 한다.
+Une femme mariée,0,1995,00:33:15,direct,"2
+LE PRÉSENT","2
+현재",assets/femme/1995.jpg,영화가 직접 보여 주는 두 번째 장 제목 카드.
+Une femme mariée,0,2205,00:36:45,direct,"3
+L’INTELLIGENCE","3
+지성",assets/femme/2205.jpg,영화가 직접 보여 주는 세 번째 장 제목 카드.
+Une femme mariée,0,2820,00:47:00,text,Franca a décidé de tuer.,프랑카는 죽이기로 결심했다.,assets/femme/2820.jpg,카메라가 영화 평론의 인쇄면을 확대한다. 잘려 보이는 다른 문장은 옮기지 않았다.
+Une femme mariée,0,4215,01:10:15,text,"JE SAIS, MAIS CE SOIR
+J’AI BIEN ENVIE DE CROIRE
+AUX ILLUSIONS ET D’OUBLIER
+TOUS LES DETAILS
+DE CETTE SINISTRE AFFAIRE.","알아요. 하지만 오늘 밤은
+환상을 믿고
+이 끔찍한 일의 모든 세부를
+잊고 싶어요.",assets/femme/4215.jpg,만화의 말풍선이 화면 전체를 차지하는 컷. 인쇄된 문장을 읽는 시간이 다음 컷으로 이어진다.
+Une femme mariée,0,4240,01:10:40,text,"Portez
+le soutien-gorge
+Eloquence","엘로캉스 브래지어를
+입으세요",assets/femme/4240.jpg,몸을 규정하는 광고 문구만 보이는 컷을 골랐다. 인물의 노출은 포함하지 않았다.
 Une femme mariée,0,4320,01:12:00,text,"Jusqu’où
 une femme
 peut-elle aller
 EN AMOUR","사랑에서 여자는
 어디까지 갈 수 있는가",assets/femme/4320.jpg,신문 가판대의 제목을 영화가 화면 중앙에 따로 보여 준다. ‘여자’와 ‘사랑’이라는 단어가 영화의 질문을 직접 드러낸다.
+Une femme mariée,0,4820,01:20:20,text,"A. HITCHCOCK
+L’ÉNIGME D’EDWARDS","A. 히치콕
+에드워즈의 수수께끼",assets/femme/4820.jpg,두 인물이 지나는 극장 입구에 다른 영화의 포스터가 보인다. 영화 속 영화의 문자다.
+Une femme mariée,0,4960,01:22:40,text,"Pour vous
+Madame
+For you
+Madam","당신을 위해, 부인",assets/femme/4960.jpg,여성을 직접 부르는 상업 문구가 프랑스어와 영어로 나란히 인쇄되어 있다.
+Une femme mariée,0,5025,01:23:45,text,"aimez
+votre mari",남편을 사랑하세요,assets/femme/5025.jpg,광고 문장이 결혼한 여자라는 영화 제목을 명령문으로 되돌린다. 화면에서 읽히는 두 부분만 옮겼다.
+Une femme mariée,0,5175,01:26:15,direct,"7
+LE THÉÂTRE
+ET
+L’AMOUR","7
+연극과 사랑",assets/femme/5175.jpg,영화가 직접 보여 주는 일곱 번째 장 제목 카드.
+Une femme mariée,0,5590,01:33:10,text,"RACINE
+BÉRÉNICE","라신
+베레니스",assets/femme/5590.jpg,인물이 손에 들고 읽는 책의 표지가 얼굴과 함께 보인다.
+Une femme mariée,0,5720,01:35:20,direct,FIN,끝,assets/femme/5720.jpg,영화가 직접 띄우는 마지막 문자 카드.

@@ -96,7 +96,7 @@ def beat(event, index):
         </section>'''
     if kind == "credits":
         return f'''<section class="beat credits-beat" {attrs} aria-label="장별 화면 속 문자 크레딧">
-          <div class="credits-roll"><h2 lang="en">Words on Screen</h2>{chapter_roll()}</div>
+          <div class="credits-roll">{chapter_roll()}</div>
         </section>'''
     asset = event["asset"]
     alt = f"{chapter}장 {time}초 영화 원본 화면" if film == "vivre" else f"{FILM_TITLES[film]} {time}초 영화 원본 화면"
